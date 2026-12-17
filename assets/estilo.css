@@ -350,4 +350,30 @@ summary::-webkit-details-marker{display:none}
   .rodape-cols>:nth-child(3){order:-1}
   .rodape-desc{order:-2}
 }
+/* clientes: duas colunas de logos correndo, como na V4 */
+.clientes{overflow:hidden}
+.clientes-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:48px 72px;align-items:center}
+.clientes .lead{margin-top:24px;max-width:34ch}
+.trilhos{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:620px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.trilho{height:max-content;animation:trilho-y 60s linear infinite;will-change:transform}
+.trilho.desce{animation-direction:reverse}
+.trilhos:hover .trilho{animation-play-state:paused}
+.trilho ul{display:grid;gap:16px;padding:0 0 16px;margin:0;list-style:none}
+.trilho li{background:#fff;color:#0a0a0a;border-radius:18px;overflow:hidden}
+.trilho span{display:grid;place-items:center;height:148px;padding:0 16px}
+.trilho img{max-width:100%;height:auto}
+.trilho b{display:block;padding:13px 16px 14px;border-top:1px solid #e4e4e4;font-weight:600;font-size:15px;line-height:1.25}
+@keyframes trilho-y{to{transform:translateY(-50%)}}
+@keyframes trilho-x{to{transform:translateX(-50%)}}
+@media (max-width:860px){
+  .clientes-in{grid-template-columns:minmax(0,1fr);gap:36px}
+  .trilhos{display:block;height:auto;margin-inline:calc(50% - 50vw);-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  .trilho{display:flex;width:max-content;height:auto;animation-name:trilho-x}
+  .trilho+.trilho{margin-top:12px}
+  .trilho ul{display:flex;gap:12px;padding:0 12px 0 0}
+  .trilho li{width:212px;flex:none}
+  .trilho span{height:124px}
+  .trilho b{font-size:14px;white-space:nowrap;padding-inline:14px}
+}
+@media (prefers-reduced-motion:reduce){.trilhos{overflow:auto}.trilho ul[aria-hidden]{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

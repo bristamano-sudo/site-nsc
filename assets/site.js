@@ -18,6 +18,12 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.tem-sub > button')) fechaSubs(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaSubs(); });
 
+  // clicou num item: o submenu some na hora e volta a abrir quando o mouse sair e entrar de novo
+  document.querySelectorAll('.tem-sub').forEach(function (s) {
+    s.addEventListener('click', function (e) { s.classList.toggle('clicou', !!e.target.closest('.sub a')); });
+    s.addEventListener('mouseleave', function () { s.classList.remove('clicou'); });
+  });
+
   function rolou() { document.body.classList.toggle('rolou', scrollY > 30); }
   addEventListener('scroll', rolou, { passive: true });
   rolou();

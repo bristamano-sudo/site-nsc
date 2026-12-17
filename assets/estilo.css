@@ -152,8 +152,9 @@ summary::-webkit-details-marker{display:none}
 /* quem cuida */
 .quem-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center;padding-bottom:var(--vao)}
 .quem img{width:100%;aspect-ratio:4/5;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 80%,78% 100%,0 100%)}
-.quem p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:52ch;margin-top:20px}
-.quem .tit+p{margin-top:32px}
+.quem p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:52ch;margin-top:20px;text-wrap:pretty}
+.quem p:last-child{text-wrap:balance}
+.quem .tit+p{margin-top:32px;font-weight:600}
 
 /* blog: peças */
 .escuro{--texto:#fff;--fraco:#a6a6a6;--linha:#303030;--link:#fff;background:#0a0a0a;color:#fff;padding-block:var(--vao)}

@@ -115,6 +115,12 @@ section#quem{scroll-margin-top:96px}
 .hero-marca{fill:#fff;align-self:flex-end;width:min(100vw,calc((100svh - 104px)*1.42),calc((100svh - 430px)*2.85));max-width:none;margin-right:calc(var(--lado)*-.6);flex:none}
 .hero-in{width:100%;display:grid;grid-template-columns:1fr minmax(280px,380px);gap:32px 64px;align-items:end}
 .hero h1{font-size:clamp(54px,min(7.8vw,15vh),136px);line-height:.88;max-width:13ch}
+/* título da capa: troca de frase com falha (fatias deslocadas, sombra ciano e vermelha). Frases em textos/home.json, movimento em site.js */
+.gira{position:relative;display:flex;align-items:flex-end}
+.gira .frase{display:block;width:100%;white-space:pre-line}
+.gira .frase[lang=en]{line-height:.99;margin-bottom:-.055em} /* o g de Marketing não encosta na linha de baixo */
+.gira.falha>.frase{visibility:hidden}
+.gira .fatia{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none;will-change:transform}
 .hero-lado p{font-size:19px;line-height:1.45;margin-bottom:22px}
 @media (prefers-reduced-motion:no-preference){
   .hero-marca path{animation:encaixa .8s cubic-bezier(.16,1,.3,1) backwards}

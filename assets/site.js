@@ -63,6 +63,70 @@
     addEventListener('pageshow', function (e) { if (e.persisted) html.classList.remove('cobre'); });
   }
 
+  // capa: o título troca de frase em ordem sorteada, com uma falha de 0,3 s que desce de cima pra baixo
+  var gira = document.querySelector('.gira');
+  if (gira && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var frase = gira.querySelector('.frase'), capa = gira.closest('.hero');
+    var titulo = frase.textContent, todas = [titulo].concat(gira.dataset.frases.split('|'));
+    var saco = [], atual = titulo, naTela = true, relogio, altura, medidas = {}, largura = 0;
+    var FATIAS = 9, QUADROS = 10, QUADRO = 40, PAUSA = 2800;
+    var sorteia = function () {
+      if (!saco.length) {
+        saco = todas.filter(function (f) { return f !== atual; });
+        for (var i = saco.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = saco[i]; saco[i] = saco[j]; saco[j] = x; }
+      }
+      return saco.pop();
+    };
+    var poe = function (el, f) { el.textContent = f; el.style.fontSize = medidas[f] || ''; el.lang = f === titulo ? 'pt-BR' : 'en'; };
+    // frase comprida encolhe até caber sem aumentar a capa nem empurrar o resto da página
+    var mede = function (f) {
+      if (f in medidas) return;
+      var volta = frase.textContent, t = 1; medidas[f] = ''; poe(frase, f);
+      while (t > .4 && (capa.offsetHeight > altura || frase.scrollWidth > frase.clientWidth + 1)) { t -= .04; medidas[f] = t.toFixed(2) + 'em'; poe(frase, f); }
+      poe(frase, volta);
+    };
+    var arruma = function () {
+      if (innerWidth === largura) return; // no celular a barra do navegador muda só a altura
+      largura = innerWidth; medidas = {}; gira.style.minHeight = ''; poe(frase, titulo);
+      gira.style.minHeight = frase.offsetHeight + 'px'; altura = capa.offsetHeight; mede(atual); poe(frase, atual);
+    };
+    var troca = function () {
+      var nova = sorteia(), antes = atual, q = 0, fatias = [];
+      mede(nova);
+      for (var i = 0; i < FATIAS; i++) {
+        var d = document.createElement('span'), s = frase.cloneNode(true);
+        d.className = 'fatia'; d.setAttribute('aria-hidden', 'true'); d.appendChild(s);
+        var de = i ? i / FATIAS * 100 + '%' : '-60%', ate = i < FATIAS - 1 ? 100 - (i + 1) / FATIAS * 100 + '%' : '-30%';
+        d.style.clipPath = 'inset(' + de + ' -50% ' + ate + ' -50%)';
+        gira.appendChild(d); fatias.push([d, s]);
+      }
+      gira.classList.add('falha');
+      var passo = function () {
+        if (q >= QUADROS) {
+          atual = nova; poe(frase, nova); gira.classList.remove('falha');
+          fatias.forEach(function (x) { x[0].remove(); }); agenda(); return;
+        }
+        fatias.forEach(function (x, i) {
+          var k = q - i * .55, viva = k >= 0 && k < 5; // a falha começa em cima e chega embaixo uns quadros depois
+          poe(x[1], k < 2 ? antes : nova);
+          var dx = viva ? (Math.random() - .5) * .24 : 0, c = viva ? .03 + Math.random() * .07 : 0;
+          x[0].style.transform = 'translateX(' + dx.toFixed(3) + 'em)';
+          x[0].style.textShadow = viva ? -c.toFixed(3) + 'em 0 #35c6e8,' + c.toFixed(3) + 'em 0 #ff2f4f' : 'none';
+        });
+        q++; setTimeout(passo, QUADRO);
+      };
+      passo();
+    };
+    var agenda = function () { clearTimeout(relogio); if (naTela && !document.hidden) relogio = setTimeout(troca, PAUSA); };
+    var comeca = function () {
+      arruma();
+      addEventListener('resize', function () { if (!gira.classList.contains('falha')) arruma(); });
+      document.addEventListener('visibilitychange', function () { if (!gira.classList.contains('falha')) agenda(); });
+      new IntersectionObserver(function (v) { naTela = v[0].isIntersecting; if (!gira.classList.contains('falha')) agenda(); }).observe(gira);
+    };
+    document.fonts && document.fonts.ready ? document.fonts.ready.then(comeca) : comeca();
+  }
+
   var q = document.getElementById('q');
   if (q) {
     var itens = [].slice.call(document.querySelectorAll('[data-busca]')), aviso = document.getElementById('achados');

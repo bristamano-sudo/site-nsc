@@ -1,4 +1,4 @@
-// Menu do celular, calculadora da home, busca do blog e copiar link.
+// Menu do celular, submenus, busca do blog e copiar link.
 (function () {
   var abre = document.querySelector('.abre-menu'), menu = document.getElementById('menu');
   function fecha() { document.body.classList.remove('menu-aberto'); abre.setAttribute('aria-expanded', 'false'); }
@@ -26,40 +26,6 @@
   function abreServico() { var d = location.hash.indexOf('#s-') === 0 && document.getElementById(location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView(); } }
   addEventListener('hashchange', abreServico);
   abreServico();
-
-  var calc = document.getElementById('calc');
-  if (calc) {
-    var $ = function (id) { return document.getElementById(id); };
-    var num = function (id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
-    var n = function (v, casas) { return v.toLocaleString('pt-BR', { maximumFractionDigits: casas || 0 }); };
-    var rs = function (v) { return 'R$ ' + n(v, v > 0 && v < 10 ? 2 : 0); };
-    var base = $('r-zap').href.split('?')[0];
-    var conta = function () {
-      var verba = num('verba'), custo = num('custo'), fecha = Math.min(num('fecha'), 100), ticket = num('ticket');
-      var contatos = custo ? verba / custo : 0, vendas = contatos * fecha / 100, fat = vendas * ticket;
-      var maior = Math.max(verba, fat) || 1, completo = verba && custo && fecha && ticket;
-      $('r-contatos').textContent = n(contatos);
-      $('r-vendas').textContent = n(vendas, vendas < 10 ? 1 : 0);
-      $('r-cpv').textContent = vendas ? rs(verba / vendas) : '0';
-      $('b-verba').textContent = rs(verba);
-      $('b-fat').textContent = rs(fat);
-      $('i-verba').style.width = verba / maior * 100 + '%';
-      $('i-fat').style.width = fat / maior * 100 + '%';
-      var volta = verba ? fat / verba : 0;
-      $('r-frase').textContent = !completo ? 'Preencha os quatro campos pra ver a conta.'
-        : volta < 1 ? 'Com esses números a venda não paga o anúncio. Dá pra mexer no custo do contato, no atendimento ou no valor da venda.'
-        : 'Cada R$ 1 em anúncio volta como R$ ' + volta.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' em venda. Desse valor ainda saem o custo do produto e o meu trabalho.';
-      $('r-zap').href = base + '?text=' + encodeURIComponent(!completo ? 'Oi Nathan, vim pelo site da NSC.'
-        : 'Oi Nathan, fiz a conta no site da NSC. Verba de ' + rs(verba) + ' por mês, contato a ' + rs(custo) + ', ' + n(fecha, 1) + ' de cada 100 fecham, venda média de ' + rs(ticket) + '. Quero conversar sobre isso.');
-    };
-    calc.addEventListener('input', function (e) {
-      var t = e.target;
-      if (t.type === 'range') $(t.dataset.para).value = t.value;
-      else calc.querySelector('[data-para="' + t.id + '"]').value = t.value || 0;
-      conta();
-    });
-    conta();
-  }
 
   var q = document.getElementById('q');
   if (q) {

@@ -340,7 +340,7 @@ section#clientes{scroll-margin-top:-1px}
 .trilho li{background:#fff;color:#0a0a0a;border-radius:18px;overflow:hidden}
 .trilho span{display:grid;place-items:center;height:148px;padding:0 16px}
 .trilho img{max-width:100%;height:auto}
-.trilho b{display:block;padding:13px 16px 14px;border-top:1px solid #e4e4e4;font-weight:600;font-size:15px;line-height:1.25}
+.trilho b{display:block;padding:13px 16px 14px;border-top:1px solid #e4e4e4;font-weight:600;font-size:15px;line-height:1.25;text-wrap:balance}
 @keyframes trilho-y{to{transform:translateY(-50%)}}
 @keyframes trilho-x{to{transform:translateX(-50%)}}
 @media (max-width:860px){
@@ -350,7 +350,7 @@ section#clientes{scroll-margin-top:-1px}
   .trilho{display:flex;width:max-content;height:auto;animation-name:trilho-x}
   .trilho+.trilho{margin-top:12px}
   .trilho ul{display:flex;gap:12px;padding:0 12px 0 0}
-  .trilho li{width:212px;flex:none}
+  .trilho li{width:max-content;min-width:212px;flex:none}
   .trilho span{height:124px}
   .trilho b{font-size:14px;white-space:nowrap;padding-inline:14px}
 }

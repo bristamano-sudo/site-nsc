@@ -127,6 +127,41 @@
     document.fonts && document.fonts.ready ? document.fonts.ready.then(comeca) : comeca();
   }
 
+  // capa: lente de vidro que segue o mouse por cima da logo grande (só com mouse, não aparece no toque)
+  var logo = document.querySelector('.hero-marca');
+  if (logo && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var palco = logo.closest('.hero'), lente = document.createElement('div'), copia = logo.cloneNode(true), vidro = document.createElement('div');
+    var ZOOM = 1.12, FOLGA = 24, mouse = null, dentro = false, quadro = 0, x = 0, y = 0, r = 0;
+    lente.className = 'lente'; lente.setAttribute('aria-hidden', 'true'); vidro.className = 'vidro';
+    copia.removeAttribute('class'); vidro.appendChild(copia); lente.appendChild(vidro); logo.after(lente);
+    var segue = function () {
+      var p = palco.getBoundingClientRect(), l = logo.getBoundingClientRect(), lx = l.left - p.left, ly = l.top - p.top;
+      var raio = Math.max(70, Math.min(190, l.height * .48));
+      dentro = !!mouse && mouse.x > l.left - FOLGA && mouse.x < l.right + FOLGA && mouse.y > l.top - FOLGA && mouse.y < l.bottom + FOLGA;
+      if (mouse) {
+        var tx = mouse.x - p.left, ty = mouse.y - p.top;
+        if (r < 1) { x = tx; y = ty; } else { x += (tx - x) * .32; y += (ty - y) * .32; }
+      }
+      r += ((dentro ? raio : 0) - r) * .2;
+      var viva = dentro || r > 1;
+      if (!viva) r = 0;
+      palco.classList.toggle('lupa', dentro); logo.classList.toggle('furada', viva); lente.classList.toggle('viva', viva);
+      logo.style.setProperty('--r', r + 'px'); logo.style.setProperty('--mx', x - lx + 'px'); logo.style.setProperty('--my', y - ly + 'px');
+      lente.style.setProperty('--r', r + 'px'); lente.style.transform = 'translate(' + (x - r) + 'px,' + (y - r) + 'px)';
+      copia.style.width = l.width + 'px';
+      copia.style.transform = 'translate(' + (r - (x - lx) * ZOOM) + 'px,' + (r - (y - ly) * ZOOM) + 'px) scale(' + ZOOM + ')';
+      var parou = !viva || (dentro && Math.abs(raio - r) < .2 && Math.abs(tx - x) < .2 && Math.abs(ty - y) < .2);
+      quadro = parou ? 0 : requestAnimationFrame(segue);
+    };
+    var acorda = function () { if (!quadro) quadro = requestAnimationFrame(segue); };
+    addEventListener('pointermove', function (e) {
+      var livre = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.hero') && !e.target.closest('a,button');
+      mouse = livre ? { x: e.clientX, y: e.clientY } : null; if (mouse || r) acorda();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { mouse = null; if (r) acorda(); });
+    addEventListener('scroll', function () { if (mouse && (r || scrollY < innerHeight)) acorda(); }, { passive: true });
+  }
+
   // "Quem está por trás": a frase cinza anda pra esquerda quando a página desce e volta quando sobe
   var passa = document.querySelector('.passa');
   if (passa && !matchMedia('(prefers-reduced-motion:reduce)').matches) {

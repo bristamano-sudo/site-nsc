@@ -9,6 +9,24 @@
   menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') fecha(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(); });
 
+  // submenus: passam com o mouse no computador, abrem no toque e no teclado
+  var subs = [].slice.call(document.querySelectorAll('.tem-sub > button'));
+  function fechaSubs(menos) { subs.forEach(function (b) { if (b !== menos) b.setAttribute('aria-expanded', 'false'); }); }
+  subs.forEach(function (b) {
+    b.addEventListener('click', function () { fechaSubs(b); b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.tem-sub > button')) fechaSubs(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaSubs(); });
+
+  function rolou() { document.body.classList.toggle('rolou', scrollY > 30); }
+  addEventListener('scroll', rolou, { passive: true });
+  rolou();
+
+  // link do submenu de serviços abre o serviço certo
+  function abreServico() { var d = location.hash.indexOf('#s-') === 0 && document.getElementById(location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView(); } }
+  addEventListener('hashchange', abreServico);
+  abreServico();
+
   var calc = document.getElementById('calc');
   if (calc) {
     var $ = function (id) { return document.getElementById(id); };

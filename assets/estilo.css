@@ -300,7 +300,7 @@ summary::-webkit-details-marker{display:none}
   .so-grande{display:none}
   .p-blog main,.p-artigo main{padding-top:76px}
   .hero{padding-top:84px}
-  .riscos{-webkit-mask:linear-gradient(#000 32%,transparent 39%);mask:linear-gradient(#000 32%,transparent 39%)}
+  .riscos{-webkit-mask:linear-gradient(#000 42%,transparent 50%);mask:linear-gradient(#000 42%,transparent 50%)}
   .hero-marca{align-self:flex-start;width:clamp(170px,calc((100svh - 575px)*2.85),112vw);margin:10px 0 0 var(--lado)}
   .hero-in,.final .larg,.quem-in,.duvidas,.dupla,.blog-grade{grid-template-columns:minmax(0,1fr)}
   .hero h1{font-size:clamp(50px,min(17.5vw,10.4vh),104px)}

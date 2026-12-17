@@ -127,6 +127,24 @@
     document.fonts && document.fonts.ready ? document.fonts.ready.then(comeca) : comeca();
   }
 
+  // "Quem está por trás": a frase cinza anda pra esquerda quando a página desce e volta quando sobe
+  var passa = document.querySelector('.passa');
+  if (passa && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var secao = passa.closest('section'), pedido = 0;
+    var anda = function () {
+      pedido = 0;
+      var p = 1 - passa.getBoundingClientRect().top / innerHeight; // 0 entrando por baixo, 1 saindo por cima
+      if (p < -.3 || p > 1.5) return;
+      // entra pela direita e passa por trás da foto (no celular, por trás do texto)
+      var larga = innerWidth > 860, foto = secao.querySelector('img').getBoundingClientRect(), passo = Math.min(innerWidth, 1500);
+      passa.style.transform = 'translateX(' + ((larga ? foto.right : foto.left) + passo * ((larga ? .8 : .5) - p)).toFixed(1) + 'px)';
+    };
+    var pede = function () { if (!pedido) pedido = requestAnimationFrame(anda); };
+    addEventListener('scroll', pede, { passive: true });
+    addEventListener('resize', pede);
+    anda();
+  }
+
   var q = document.getElementById('q');
   if (q) {
     var itens = [].slice.call(document.querySelectorAll('[data-busca]')), aviso = document.getElementById('achados');

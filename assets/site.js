@@ -33,6 +33,36 @@
   addEventListener('hashchange', abreServico);
   abreServico();
 
+  // passagem pro blog: a cortina cobre a tela, a página troca por baixo e ela sai do outro lado
+  var html = document.documentElement, doBlog = /\/blog\//;
+  if (!doBlog.test(location.pathname) && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var praBlog = function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      return a && a.origin === location.origin && doBlog.test(a.pathname) && !a.target ? a : null;
+    };
+    var adianta = function (e) {
+      var a = praBlog(e);
+      if (!a || document.querySelector('link[rel=prefetch][href="' + a.href + '"]')) return;
+      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.appendChild(l);
+    };
+    document.addEventListener('pointerover', adianta, { passive: true });
+    document.addEventListener('touchstart', adianta, { passive: true });
+    document.addEventListener('click', function (e) {
+      var a = praBlog(e);
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (html.classList.contains('cobre')) return;
+      html.classList.add('cobre');
+      setTimeout(function () {
+        try { sessionStorage.setItem('cortina', Date.now()); } catch (x) {}
+        location.href = a.href;
+        setTimeout(function () { html.classList.remove('cobre'); }, 8000); // a página não veio: devolve a tela
+      }, 1140); // tempo da cortina cobrir e das três peças da logo encaixarem
+    });
+    // voltou pelo botão do navegador: a página guardada não pode voltar coberta
+    addEventListener('pageshow', function (e) { if (e.persisted) html.classList.remove('cobre'); });
+  }
+
   var q = document.getElementById('q');
   if (q) {
     var itens = [].slice.call(document.querySelectorAll('[data-busca]')), aviso = document.getElementById('achados');

@@ -1,4 +1,4 @@
-// Menu do celular, calculadora da home, busca do portal e copiar link.
+// Menu do celular, calculadora da home, busca do blog e copiar link.
 (function () {
   var abre = document.querySelector('.abre-menu'), menu = document.getElementById('menu');
   function fecha() { document.body.classList.remove('menu-aberto'); abre.setAttribute('aria-expanded', 'false'); }

@@ -112,7 +112,7 @@ section#quem{scroll-margin-top:96px}
 /* capa */
 .hero{position:relative;background:var(--tinta);color:#fff;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:36px;overflow:hidden;padding-block:104px clamp(28px,5vh,56px)}
 .hero>:not(.riscos){position:relative}
-.hero-marca{fill:#fff;align-self:flex-end;width:min(100vw,calc((100svh - 104px)*1.42),calc((100svh - 430px)*2.85));max-width:none;margin-right:calc(var(--lado)*-.6);flex:none}
+.hero-marca{fill:#fff;align-self:flex-end;width:min(100vw - 2*var(--lado),calc((100svh - 104px)*1.42),calc((100svh - 430px)*2.85));max-width:none;margin-right:var(--lado);flex:none}
 .hero-in{width:100%;display:grid;grid-template-columns:1fr minmax(280px,380px);gap:32px 64px;align-items:end}
 .hero h1{font-size:clamp(54px,min(7.8vw,15vh),136px);line-height:.88;max-width:13ch}
 /* título da capa: troca de frase com falha (fatias deslocadas, sombra ciano e vermelha). Frases em textos/home.json, movimento em site.js */
@@ -318,7 +318,7 @@ summary::-webkit-details-marker{display:none}
   .p-blog main,.p-artigo main{padding-top:76px}
   .hero{padding-top:84px}
   .riscos{-webkit-mask:linear-gradient(#000 42%,transparent 50%);mask:linear-gradient(#000 42%,transparent 50%)}
-  .hero-marca{align-self:flex-start;width:clamp(170px,calc((100svh - 575px)*2.85),112vw);margin:10px 0 0 var(--lado)}
+  .hero-marca{align-self:flex-start;width:clamp(170px,calc((100svh - 575px)*2.85),100vw - 2*var(--lado));margin:10px 0 0 var(--lado)}
   .hero-in,.final .larg,.quem-in,.duvidas,.dupla,.blog-grade{grid-template-columns:minmax(0,1fr)}
   .passa{top:calc((100vw - var(--lado)*2)*1.25 - 9vw);font-size:59vw}
   .quem-in{gap:0}

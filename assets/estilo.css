@@ -352,6 +352,7 @@ summary::-webkit-details-marker{display:none}
 }
 /* clientes: duas colunas de logos correndo, como na V4 */
 .clientes{overflow:hidden}
+section#clientes{scroll-margin-top:-1px}
 .clientes-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:48px 72px;align-items:center}
 .clientes .lead{margin-top:24px;max-width:34ch}
 .trilhos{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:620px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
@@ -366,6 +367,7 @@ summary::-webkit-details-marker{display:none}
 @keyframes trilho-y{to{transform:translateY(-50%)}}
 @keyframes trilho-x{to{transform:translateX(-50%)}}
 @media (max-width:860px){
+  .clientes{padding-top:104px}
   .clientes-in{grid-template-columns:minmax(0,1fr);gap:36px}
   .trilhos{display:block;height:auto;margin-inline:calc(50% - 50vw);-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
   .trilho{display:flex;width:max-content;height:auto;animation-name:trilho-x}

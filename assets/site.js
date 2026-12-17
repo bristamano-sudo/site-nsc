@@ -63,11 +63,11 @@
     addEventListener('pageshow', function (e) { if (e.persisted) html.classList.remove('cobre'); });
   }
 
-  // capa: o título troca de frase em ordem sorteada, com uma falha de 0,3 s que desce de cima pra baixo
+  // capa: a frase troca em ordem sorteada, com uma falha de 0,3 s que desce de cima pra baixo
   var gira = document.querySelector('.gira');
   if (gira && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     var frase = gira.querySelector('.frase'), capa = gira.closest('.hero');
-    var titulo = frase.textContent, todas = [titulo].concat(gira.dataset.frases.split('|'));
+    var titulo = frase.textContent, todas = gira.dataset.frases.split('|');
     var saco = [], atual = titulo, naTela = true, relogio, altura, medidas = {}, largura = 0;
     var FATIAS = 9, QUADROS = 10, QUADRO = 40, PAUSA = 2800;
     var sorteia = function () {
@@ -77,7 +77,7 @@
       }
       return saco.pop();
     };
-    var poe = function (el, f) { el.textContent = f; el.style.fontSize = medidas[f] || ''; el.lang = f === titulo ? 'pt-BR' : 'en'; };
+    var poe = function (el, f) { el.textContent = f; el.style.fontSize = medidas[f] || ''; };
     // frase comprida encolhe até caber sem aumentar a capa nem empurrar o resto da página
     var mede = function (f) {
       if (f in medidas) return;

@@ -145,6 +145,24 @@
     anda();
   }
 
+  // contador: sai de 0 e vai até o número quando a pessoa chega nele (uma vez por visita à página)
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('.conta').forEach(function (c) {
+    var ate = +c.textContent, dura = 2000, olho = new IntersectionObserver(function (v) {
+      if (!v[v.length - 1].isIntersecting) return;
+      olho.disconnect();
+      var comeco;
+      requestAnimationFrame(function passo(t) {
+        comeco = comeco || t;
+        var f = Math.min((t - comeco) / dura, 1);
+        if (f === 1) return c.removeAttribute('data-n');
+        c.setAttribute('data-n', Math.round(ate * (1 - Math.pow(1 - f, 3))));
+        requestAnimationFrame(passo);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 1 });
+    c.setAttribute('data-n', 0);
+    olho.observe(c);
+  });
+
   var q = document.getElementById('q');
   if (q) {
     var itens = [].slice.call(document.querySelectorAll('[data-busca]')), aviso = document.getElementById('achados');

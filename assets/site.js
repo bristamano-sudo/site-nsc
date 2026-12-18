@@ -31,7 +31,9 @@
   // link do submenu de serviços abre o serviço certo
   function abreServico() { var d = location.hash.indexOf('#s-') === 0 && document.getElementById(location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView(); } }
   addEventListener('hashchange', abreServico);
-  abreServico();
+  // ao atualizar a página fica tudo fechado, mesmo com o endereço de um serviço
+  var nav = performance.getEntriesByType('navigation')[0];
+  if (!nav || nav.type !== 'reload') abreServico();
 
   // passagem pro blog: a cortina cobre a tela, a página troca por baixo e ela sai do outro lado
   var html = document.documentElement, doBlog = /\/blog\//;

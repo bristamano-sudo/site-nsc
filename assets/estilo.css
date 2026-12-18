@@ -178,7 +178,7 @@ summary::-webkit-details-marker{display:none}
 .selo{display:inline-block;margin:0 0 6px;padding:14px 30px;border:1.5px solid #fff;border-radius:999px;color:#fff;font-weight:700;font-size:14px;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:background-color .2s,color .2s}
 .selo:hover,.selo:focus-visible{background:#fff;color:#0a0a0a}
 @media (max-width:360px){.selo{padding:13px 20px;letter-spacing:.11em}}
-/* título do blog na home: a última palavra troca sozinha (site.js), subindo dentro da própria linha */
+/* títulos das soluções e do blog na home: uma palavra troca sozinha (site.js), subindo dentro da própria linha */
 .roda-p{display:block;height:1.04em;overflow:hidden}
 .roda-p>span{display:block;white-space:nowrap;transition:transform .55s cubic-bezier(.7,0,.3,1),opacity .55s}
 .roda-p>span.sai{transform:translateY(-105%);opacity:0}

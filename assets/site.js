@@ -221,9 +221,8 @@
     filtra();
   }
 
-  // título do blog na home: troca a última palavra a cada 2,6 s, só com a seção na tela
-  var roda = document.querySelector('.roda-p');
-  if (roda && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  // títulos das soluções e do blog na home: uma palavra troca a cada 2,6 s, só com a seção na tela
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('.roda-p').forEach(function (roda) {
     var pals = roda.dataset.palavras.split('|'), pal = roda.firstElementChild, ip = 0, vendo = false;
     new IntersectionObserver(function (v) { vendo = v[0].isIntersecting; }).observe(roda);
     setInterval(function () {
@@ -234,7 +233,7 @@
         pal.classList.remove('sai'); pal.classList.add('entra'); void pal.offsetWidth; pal.classList.remove('entra');
       }, 560);
     }, 2600);
-  }
+  });
 
   document.querySelectorAll('.copiar').forEach(function (b) {
     b.addEventListener('click', function () {

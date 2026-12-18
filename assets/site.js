@@ -217,6 +217,21 @@
     filtra();
   }
 
+  // título do blog na home: troca a última palavra a cada 2,6 s, só com a seção na tela
+  var roda = document.querySelector('.roda-p');
+  if (roda && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var pals = roda.dataset.palavras.split('|'), pal = roda.firstElementChild, ip = 0, vendo = false;
+    new IntersectionObserver(function (v) { vendo = v[0].isIntersecting; }).observe(roda);
+    setInterval(function () {
+      if (!vendo || document.hidden) return;
+      pal.classList.add('sai');
+      setTimeout(function () {
+        ip = (ip + 1) % pals.length; pal.textContent = pals[ip];
+        pal.classList.remove('sai'); pal.classList.add('entra'); void pal.offsetWidth; pal.classList.remove('entra');
+      }, 560);
+    }, 2600);
+  }
+
   document.querySelectorAll('.copiar').forEach(function (b) {
     b.addEventListener('click', function () {
       navigator.clipboard.writeText(b.dataset.url).then(function () { b.textContent = 'Link copiado'; }, function () { b.textContent = b.dataset.url; });

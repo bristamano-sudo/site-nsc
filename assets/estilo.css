@@ -174,6 +174,11 @@ summary::-webkit-details-marker{display:none}
 .escuro{--texto:#fff;--fraco:#a6a6a6;--linha:#303030;--link:#fff;background:#0a0a0a;color:#fff;padding-block:var(--vao)}
 .cab-blog{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin-bottom:48px}
 .cab-blog .lead{max-width:44ch;color:#dedede}
+/* título do blog na home: a última palavra troca sozinha (site.js), subindo dentro da própria linha */
+.roda-p{display:block;height:1.04em;overflow:hidden}
+.roda-p>span{display:block;white-space:nowrap;transition:transform .55s cubic-bezier(.7,0,.3,1),opacity .55s}
+.roda-p>span.sai{transform:translateY(-105%);opacity:0}
+.roda-p>span.entra{transform:translateY(105%);opacity:0;transition:none}
 .home-blog .botao{margin-top:44px}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3.4vw,52px)}
 .foto{display:block;overflow:hidden}

@@ -173,8 +173,10 @@
   // a logo em pedaços: a peça solta no fim de cada parte se afasta conforme a página rola (--p de 0 a 1)
   var pecas = [].slice.call(document.querySelectorAll('.corte,.quem figure'));
   if (pecas.length && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var pedePeca = 0, solta = function () {
+    var pedePeca = 0, vale = document.querySelector('.corte.vale'), solta = function () {
       pedePeca = 0;
+      // o triângulo do fim encaixa com a seção quase no topo (88% da subida) ou, em tela muito alta, no fim da página
+      if (vale) vale.style.setProperty('--fim', Math.max(.3, Math.min(.88, .97 - (vale.getBoundingClientRect().bottom + scrollY - (document.documentElement.scrollHeight - innerHeight)) / innerHeight)).toFixed(3));
       pecas.map(function (x) { return x.getBoundingClientRect().bottom; }).forEach(function (b, i) {
         if (b > -400 && b < innerHeight + 400) pecas[i].style.setProperty('--p', Math.max(0, Math.min(1, 1 - b / innerHeight)).toFixed(3));
       });

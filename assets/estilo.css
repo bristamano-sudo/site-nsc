@@ -450,7 +450,7 @@ section#clientes{scroll-margin-top:-1px}
 .corte.maior{--s:clamp(84px,19vw,330px);--d:calc(var(--s)*(.06 + .26*var(--p)))}
 .corte.esq{--s:clamp(64px,21vw,360px);--d:calc(var(--s)*(.06 + .2*var(--p)))}
 .corte.esq i,.corte.esq b{right:auto;left:0;clip-path:polygon(0 0,100% 100%,0 100%)}
-.corte.vale{--s:clamp(112px,34vw,560px);--p:.15;--d:calc(var(--s)*-.2*clamp(0,1 - var(--p)/.62,1))} /* ao contrário das outras: chega solta e encaixa no preto */
+.corte.vale{--s:clamp(112px,34vw,560px);--p:.15;--d:calc(var(--s)*-.2*clamp(0,1 - var(--p)/var(--fim,.88),1))} /* ao contrário das outras: chega solta e encaixa no preto */
 .corte.vale i,.corte.vale b{right:6vw;bottom:auto;top:-1px;height:calc(var(--s)/2);clip-path:polygon(0 0,100% 0,50% 100%)}
 .corte.vale b{top:0;transform:translateY(var(--d)) scale(1.012);transform-origin:50% 0} /* um fio maior, pra não sobrar linha branca quando encaixa */
 .corte.fim{--d:calc(var(--s)*(.08 + .2*var(--p)))}

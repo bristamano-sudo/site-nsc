@@ -127,10 +127,9 @@
     document.fonts && document.fonts.ready ? document.fonts.ready.then(comeca) : comeca();
   }
 
-  // capa: lente de vidro que segue o mouse por cima da logo grande (só com mouse, não aparece no toque)
-  var logo = document.querySelector('.hero-marca');
-  if (logo && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var palco = logo.closest('.hero'), lente = document.createElement('div'), copia = logo.cloneNode(true), vidro = document.createElement('div');
+  // lente de vidro que segue o mouse por cima da logo: a grande da capa e a em pé do blog (só com mouse, não aparece no toque)
+  var lupa = function (logo, palco, raioDe) {
+    var lente = document.createElement('div'), copia = logo.cloneNode(true), vidro = document.createElement('div');
     var ZOOM = 1.12, FOLGA = 24, mouse = null, dentro = false, quadro = 0, x = 0, y = 0, r = 0;
     lente.className = 'lente'; lente.setAttribute('aria-hidden', 'true'); vidro.className = 'vidro';
     copia.removeAttribute('class'); vidro.appendChild(copia);
@@ -138,7 +137,7 @@
     [].forEach.call(copia.querySelectorAll('[data-aberto]'), function (p) { p.setAttribute('d', p.getAttribute('data-aberto')); }); lente.appendChild(vidro); logo.after(lente);
     var segue = function () {
       var p = palco.getBoundingClientRect(), l = logo.getBoundingClientRect(), lx = l.left - p.left, ly = l.top - p.top;
-      var raio = Math.max(70, Math.min(190, l.height * .48));
+      var raio = raioDe(l);
       dentro = !!mouse && mouse.x > l.left - FOLGA && mouse.x < l.right + FOLGA && mouse.y > l.top - FOLGA && mouse.y < l.bottom + FOLGA;
       if (mouse) {
         var tx = mouse.x - p.left, ty = mouse.y - p.top;
@@ -157,11 +156,16 @@
     };
     var acorda = function () { if (!quadro) quadro = requestAnimationFrame(segue); };
     addEventListener('pointermove', function (e) {
-      var livre = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.hero') && !e.target.closest('a,button');
+      var livre = e.pointerType === 'mouse' && e.target.closest && palco.contains(e.target) && !e.target.closest('a,button,input');
       mouse = livre ? { x: e.clientX, y: e.clientY } : null; if (mouse || r) acorda();
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', function () { mouse = null; if (r) acorda(); });
-    addEventListener('scroll', function () { if (mouse && (r || scrollY < innerHeight)) acorda(); }, { passive: true });
+    addEventListener('scroll', function () { if (mouse) acorda(); }, { passive: true });
+  };
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var capa = document.querySelector('.hero-marca'), coluna = document.querySelector('.blog-marca');
+    if (capa) lupa(capa, capa.closest('.hero'), function (l) { return Math.max(70, Math.min(190, l.height * .48)); });
+    if (coluna && coluna.getBoundingClientRect().width) lupa(coluna, coluna.closest('.blog-grade'), function (l) { return Math.max(46, l.width * .62); });
   }
 
   // "Quem está por trás": a frase cinza anda pra esquerda quando a página desce e volta quando sobe

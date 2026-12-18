@@ -216,6 +216,8 @@ summary::-webkit-details-marker{display:none}
 .busca{margin-left:auto}
 .busca input{width:210px;background:transparent;border:1px solid #5e5e5e;border-radius:99px;padding:9px 16px;font-size:16px}
 .busca input::placeholder{color:var(--fraco);opacity:1}
+/* com a aba Mais recentes, a barra aperta um pouco em telas médias pra busca não descer de linha */
+@media (min-width:1100px) and (max-width:1365px){.temas a{padding:8px 10px}.busca input{width:170px}}
 .blog-grade{display:grid;grid-template-columns:104px minmax(0,1fr) 330px;gap:clamp(24px,2.6vw,40px);padding-top:32px}
 .blog-marca{fill:#fff;width:100%;position:sticky;top:112px}
 .blog-centro .dupla{margin-top:44px;padding-top:32px;border-top:1px solid var(--linha)}

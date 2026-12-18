@@ -133,7 +133,9 @@
     var palco = logo.closest('.hero'), lente = document.createElement('div'), copia = logo.cloneNode(true), vidro = document.createElement('div');
     var ZOOM = 1.12, FOLGA = 24, mouse = null, dentro = false, quadro = 0, x = 0, y = 0, r = 0;
     lente.className = 'lente'; lente.setAttribute('aria-hidden', 'true'); vidro.className = 'vidro';
-    copia.removeAttribute('class'); vidro.appendChild(copia); lente.appendChild(vidro); logo.after(lente);
+    copia.removeAttribute('class'); vidro.appendChild(copia);
+    // na lente a logo é só contorno: a perna e a ponta da seta sem o risco da emenda entre as duas
+    [].forEach.call(copia.querySelectorAll('[data-aberto]'), function (p) { p.setAttribute('d', p.getAttribute('data-aberto')); }); lente.appendChild(vidro); logo.after(lente);
     var segue = function () {
       var p = palco.getBoundingClientRect(), l = logo.getBoundingClientRect(), lx = l.left - p.left, ly = l.top - p.top;
       var raio = Math.max(70, Math.min(190, l.height * .48));

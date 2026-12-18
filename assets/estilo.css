@@ -112,7 +112,7 @@ section#quem{scroll-margin-top:96px}
 /* capa */
 .hero{position:relative;background:var(--tinta);color:#fff;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:36px;overflow:hidden;padding-block:104px clamp(28px,5vh,56px)}
 .hero>:not(.riscos){position:relative}
-.hero-marca{fill:#fff;align-self:flex-end;width:min(100vw - 2*var(--lado),calc((100svh - 104px)*1.42),calc((100svh - 430px)*2.85));max-width:none;margin-right:var(--lado);flex:none}
+.hero-marca{fill:#fff;align-self:flex-end;width:min(100vw - 2*var(--lado),calc((100svh - 104px)*1.053),calc((100svh - 430px)*2.106));max-width:none;margin-right:var(--lado);flex:none}
 .hero-in{width:100%;display:grid;grid-template-columns:1fr minmax(280px,380px);gap:32px 64px;align-items:end}
 .hero h1{font-size:clamp(54px,min(7.8vw,15vh),136px);line-height:.88;max-width:13ch}
 /* título da capa: troca de frase com falha (fatias deslocadas, sombra ciano e vermelha). Frases em textos/home.json, movimento em site.js */
@@ -123,10 +123,10 @@ section#quem{scroll-margin-top:96px}
 .gira .fatia{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none;will-change:transform}
 .hero-lado p{font-size:19px;line-height:1.45;margin-bottom:22px}
 @media (prefers-reduced-motion:no-preference){
-  .hero-marca path{animation:encaixa .8s cubic-bezier(.16,1,.3,1) backwards}
-  .hero-marca path:nth-child(1){--x:-340px;--y:-343px}
-  .hero-marca path:nth-child(2){--x:310px;--y:-342px;animation-delay:.1s}
-  .hero-marca path:nth-child(3){--x:0px;--y:420px;animation-delay:.2s}
+  .hero-marca>path{animation:encaixa .8s cubic-bezier(.16,1,.3,1) backwards}
+  .hero-marca>path:nth-child(1){--x:-340px;--y:-343px}
+  .hero-marca>path:nth-child(2){--x:310px;--y:-342px;animation-delay:.1s}
+  .hero-marca>path:nth-child(3){--x:0px;--y:420px;animation-delay:.2s}
   @keyframes encaixa{from{transform:translate(var(--x),var(--y))}}
 }
 
@@ -318,7 +318,7 @@ summary::-webkit-details-marker{display:none}
   .p-blog main,.p-artigo main{padding-top:76px}
   .hero{padding-top:84px}
   .riscos{-webkit-mask:linear-gradient(#000 42%,transparent 50%);mask:linear-gradient(#000 42%,transparent 50%)}
-  .hero-marca{align-self:flex-start;width:clamp(170px,calc((100svh - 575px)*2.85),100vw - 2*var(--lado));margin:10px 0 0 var(--lado)}
+  .hero-marca{align-self:flex-start;width:clamp(150px,calc((100svh - 575px)*2.106),100vw - 2*var(--lado));margin:10px 0 0 var(--lado)}
   .hero-in,.final .larg,.quem-in,.duvidas,.dupla,.blog-grade{grid-template-columns:minmax(0,1fr)}
   .passa{top:calc((100vw - var(--lado)*2)*1.25 - 9vw);font-size:59vw}
   .quem-in{gap:0}
@@ -374,6 +374,8 @@ section#clientes{scroll-margin-top:-1px}
 }
 @media (prefers-reduced-motion:reduce){.trilhos{overflow:auto}.trilho ul[aria-hidden]{display:none}}
 /* cortina: passagem do site pro blog. Cobre a tela no site (.cobre) e sai do outro lado já no blog (.chega) */
+/* seta da logo da capa: não aparece na logo, só dentro da lente de vidro, onde o mouse está */
+.hero-marca .ponta{visibility:hidden}
 /* lente de vidro que segue o mouse na logo da capa: a logo cheia some dentro do círculo e aparece a de contorno (site.js) */
 .hero.lupa{cursor:none}
 .hero.lupa .hero-marca,.hero-marca.furada{-webkit-mask:radial-gradient(circle var(--r) at var(--mx) var(--my),transparent calc(100% - 1px),#000);mask:radial-gradient(circle var(--r) at var(--mx) var(--my),transparent calc(100% - 1px),#000)}

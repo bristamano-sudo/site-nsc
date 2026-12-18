@@ -170,6 +170,29 @@
     if (coluna && coluna.getBoundingClientRect().width) lupa(coluna, coluna.closest('.blog-grade'), function (l) { return Math.max(46, l.width * .62); });
   }
 
+  // a logo em pedaços: a peça solta no fim de cada parte se afasta conforme a página rola (--p de 0 a 1)
+  var pecas = [].slice.call(document.querySelectorAll('.corte,.quem figure'));
+  if (pecas.length && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var pedePeca = 0, solta = function () {
+      pedePeca = 0;
+      pecas.map(function (x) { return x.getBoundingClientRect().bottom; }).forEach(function (b, i) {
+        if (b > -400 && b < innerHeight + 400) pecas[i].style.setProperty('--p', Math.max(0, Math.min(1, 1 - b / innerHeight)).toFixed(3));
+      });
+    };
+    addEventListener('scroll', function () { pedePeca = pedePeca || requestAnimationFrame(solta); }, { passive: true });
+    addEventListener('resize', solta); solta();
+  }
+
+  // números da metodologia: enchem de preto na diagonal quando aparecem
+  var passos = document.querySelector('.passos');
+  if (passos && window.IntersectionObserver && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    passos.classList.add('espera');
+    var olhoP = new IntersectionObserver(function (v) {
+      v.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('cheio'); olhoP.unobserve(x.target); } });
+    }, { threshold: .35 });
+    [].forEach.call(passos.children, function (li) { olhoP.observe(li); });
+  }
+
   // "Quem está por trás": a frase cinza anda pra esquerda quando a página desce e volta quando sobe
   var passa = document.querySelector('.passa');
   if (passa && !matchMedia('(prefers-reduced-motion:reduce)').matches) {

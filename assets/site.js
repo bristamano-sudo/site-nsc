@@ -313,4 +313,27 @@
       }, { threshold: .25 }).observe(ba);
     } else ciclo();
   });
+
+  // animações por passos das páginas de serviço: em cada tempo a caixa ganha p1, p2...; no fim volta ao começo sem animar
+  [].forEach.call(document.querySelectorAll('.anim-passos'), function (ca) {
+    var tempos = ca.dataset.tempos.split(',').map(Number), fim = +ca.dataset.fim, n = tempos.length;
+    var qs = [].slice.call(ca.querySelectorAll('[data-q]'));
+    var poe = function (k) {
+      for (var i = 1; i <= n; i++) ca.classList.toggle('p' + i, i <= k);
+      qs.forEach(function (e) { e.classList.toggle('on', k >= +e.dataset.q && !(e.dataset.ate && k > +e.dataset.ate)); });
+    };
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { poe(+ca.dataset.parado || n); return; }
+    var timers = [], rodando = false;
+    var ciclo = function () {
+      rodando = true; ca.classList.add('sem-trans'); poe(0); ca.offsetWidth; ca.classList.remove('sem-trans');
+      tempos.forEach(function (t, i) { timers.push(setTimeout(function () { poe(i + 1); }, t)); });
+      timers.push(setTimeout(ciclo, fim));
+    };
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (v) {
+        if (v[0].isIntersecting && !rodando) ciclo();
+        if (!v[0].isIntersecting) { timers.forEach(clearTimeout); timers = []; rodando = false; }
+      }, { threshold: .25 }).observe(ca);
+    } else ciclo();
+  });
 })();

@@ -268,4 +268,49 @@
       setTimeout(function () { b.textContent = 'Copiar link'; }, 2500);
     });
   });
+
+  // páginas de serviço: o cartão de pesquisa limpa, digita, mostra "Pesquisando…" e o nosso anúncio em cima, e começa de novo
+  [].forEach.call(document.querySelectorAll('.busca-anim'), function (ba) {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { ba.classList.add('pronto'); return; }
+    var txt = ba.querySelector('.ba-txt'), frase = ba.querySelector('.ba-campo').dataset.busca, mouse = ba.querySelector('.ba-mouse');
+    var vivo = true, timers = [], rodando = false;
+    var depois = function (ms, f) { timers.push(setTimeout(f, ms)); };
+    var classe = function (c, liga) { ba.classList.toggle(c, liga); };
+    var mira = function (el, dx, dy) {
+      var a = ba.getBoundingClientRect(), b = el.getBoundingClientRect();
+      mouse.style.setProperty('--mx', (b.left - a.left + (dx == null ? b.width / 2 : dx)) + 'px');
+      mouse.style.setProperty('--my', (b.top - a.top + (dy == null ? b.height / 2 : dy)) + 'px');
+    };
+    var clica = function () { classe('clique', true); depois(160, function () { classe('clique', false); }); };
+    var ciclo = function () {
+      if (!vivo) { rodando = false; return; }
+      rodando = true;
+      // começa limpo: campo vazio, cartão fechado, mouse fora, embaixo à direita
+      txt.textContent = ''; ['pronto', 'busca', 'sobre', 'foco', 'digita'].forEach(function (c) { classe(c, false); });
+      classe('vazio', true); classe('fechado', true);
+      mouse.style.transition = 'none'; mira(ba, ba.offsetWidth * .92, ba.offsetHeight + 40); mouse.offsetWidth; mouse.style.transition = '';
+      classe('mexe', true);
+      depois(150, function () { mira(ba.querySelector('.ba-campo'), 60, null); });
+      depois(1050, function () { clica(); classe('foco', true); classe('vazio', false); classe('digita', true); });
+      var t0 = 1300, passo = 48;
+      frase.split('').forEach(function (ch, i) { depois(t0 + i * passo + (ch === ' ' ? 30 : 0), function () { txt.textContent = frase.slice(0, i + 1); }); });
+      var fim = t0 + frase.length * passo + 250;
+      depois(fim, function () { classe('digita', false); classe('fechado', false); classe('busca', true); });
+      depois(fim + 1100, function () { classe('busca', false); classe('pronto', true); });
+      depois(fim + 1500, function () { mira(ba.querySelector('.ba-tit'), 90, null); });
+      depois(fim + 2400, function () { classe('sobre', true); });
+      depois(fim + 4600, function () { classe('sobre', false); mira(ba.querySelector('.ba-x'), null, null); });
+      depois(fim + 5500, function () { clica(); classe('clica-x', true); });
+      depois(fim + 5700, function () { classe('clica-x', false); classe('foco', false); classe('pronto', false); classe('fechado', true); txt.textContent = ''; classe('vazio', true); });
+      depois(fim + 6600, ciclo);
+    };
+    // só anda com o cartão na tela
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (v) {
+        vivo = v[0].isIntersecting;
+        if (vivo && !rodando) ciclo();
+        if (!vivo) { timers.forEach(clearTimeout); timers = []; rodando = false; }
+      }, { threshold: .25 }).observe(ba);
+    } else ciclo();
+  });
 })();

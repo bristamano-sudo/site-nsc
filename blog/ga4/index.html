@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GA4: os relatórios que valem a pena abrir toda semana | Blog NSC</title>
+<meta name="description" content="Uma rotina curta no GA4 com quatro relatórios, o que perguntar pra cada um e quais cuidados tomar pra não decidir com dado incompleto.">
+<link rel="canonical" href="https://nscmarketing.com.br/blog/ga4/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GA4: os relatórios que valem a pena abrir toda semana | Blog NSC">
+<meta property="og:description" content="Uma rotina curta no GA4 com quatro relatórios, o que perguntar pra cada um e quais cuidados tomar pra não decidir com dado incompleto.">
+<meta property="og:url" content="https://nscmarketing.com.br/blog/ga4/">
+<meta property="og:image" content="https://nscmarketing.com.br/assets/img/ga4.jpg">
+<meta property="og:site_name" content="NSC Marketing">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Blog NSC" href="../../feed.xml">
+<link rel="preload" href="../../assets/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilo.css?v=20261221181934">
+<script>try{var t=+sessionStorage.getItem('cortina');sessionStorage.removeItem('cortina');if(Date.now()-t<15000){var h=document.documentElement,n=0,sai=function(){if(++n==2||n>9){n=99;h.classList.remove('segura');h.classList.add('chega')}};h.classList.add('segura');setTimeout(sai,Math.max(0,500-(Date.now()-t)));addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(sai)});setTimeout(function(){n=9;sai()},3000)}}catch(e){}</script><meta property="article:published_time" content="2026-12-21">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GA4: os relatórios que valem a pena abrir toda semana", "description": "Uma rotina curta no GA4 com quatro relatórios, o que perguntar pra cada um e quais cuidados tomar pra não decidir com dado incompleto.", "image": "https://nscmarketing.com.br/assets/img/ga4.jpg", "datePublished": "2026-12-21", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Nathan Schwab"}, "publisher": {"@type": "Organization", "name": "NSC Marketing"}, "mainEntityOfPage": "https://nscmarketing.com.br/blog/ga4/"}</script>
+</head>
+<body class="p-artigo">
+<div class="cortina" aria-hidden="true"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 954 335"><path d="M20 20H165L497 355H352L135 138V355H20Z"/><path d="M353 20H498L664 201 829 20H968L664 355 467 138V294L353 179Z"/><path d="M974 47V355H860V174Z"/></svg></div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="larg topo-in">
+    <a class="topo-marca" href="../../" aria-label="NSC Marketing, página inicial"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 954 335"><path d="M20 20H165L497 355H352L135 138V355H20Z"/><path d="M353 20H498L664 201 829 20H968L664 355 467 138V294L353 179Z"/><path d="M974 47V355H860V174Z"/></svg></a>
+    <nav id="menu" class="menu" aria-label="Menu principal"><ul class="capsula"><li class="tem-sub"><a href="../../#servicos">Serviços</a><button type="button" aria-expanded="false" aria-label="Abrir Serviços"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button><ul class="sub"><li><a href="../../servicos/meta-ads/">Meta Ads</a></li><li><a href="../../servicos/google-ads/">Google Ads</a></li><li><a href="../../servicos/criativos/">Criativos</a></li><li><a href="../../servicos/crm/">CRM</a></li><li><a href="../../servicos/sdr-ia/">SDR IA</a></li><li><a href="../../servicos/totem/">Totem de atendimento</a></li><li><a href="../../servicos/sites/">Sites</a></li><li><a href="../../servicos/pagina-de-venda/">Página de venda</a></li><li><a href="../../servicos/definicao-de-persona/">Definição de persona</a></li><li><a href="../../servicos/marketing/">Marketing</a></li><li><a href="../../servicos/treinamento-comercial/">Treinamento comercial</a></li></ul></li><li><a href="../../#clientes">Empresas</a></li><li><a href="../../#processo">Metodologia</a></li><li><a href="../../#quem">Quem somos</a></li><li><a href="../../blog/" aria-current="page">Blog</a></li></ul></nav>
+    <a class="topo-cta" href="https://wa.me/554187253783?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20queria%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><span><span class="so-grande">Chamar no </span>WhatsApp</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<main id="conteudo">
+<article class="artigo">
+  <header class="larg art-cab"><a class="tema" href="../../blog/tema/fundamentos/">Fundamentos</a><h1>GA4: os relatórios que valem a pena abrir toda semana</h1><p class="dek">Uma rotina curta no GA4 com quatro relatórios, o que perguntar pra cada um e quais cuidados tomar pra não decidir com dado incompleto.</p><p class="assina"><span>Nathan Schwab</span> <time datetime="2026-12-21">21 de dezembro de 2026</time> <span class="min">4 min</span></p></header>
+  <div class="larg art-capa"><img class="" src="../../assets/img/ga4.jpg" alt="" width="1200" height="675" fetchpriority="high"></div>
+  <div class="larg art-grade">
+    <nav class="indice" aria-label="Neste artigo"><h2>Neste artigo</h2><ol><li><a href="#antes-da-rotina-no-ga4-marque-o-que-e-resultado">Antes da rotina no GA4, marque o que é resultado</a></li><li><a href="#aquisicao-de-trafego-de-onde-veio">Aquisição de tráfego: de onde veio</a></li><li><a href="#pagina-de-destino-onde-a-pessoa-chegou">Página de destino: onde a pessoa chegou</a></li><li><a href="#paginas-e-telas-o-que-foi-visto">Páginas e telas: o que foi visto</a></li><li><a href="#eventos-o-botao-esta-funcionando">Eventos: o botão está funcionando?</a></li><li><a href="#como-fazer-em-quinze-minutos">Como fazer em quinze minutos</a></li><li><a href="#o-que-o-ga4-nao-mostra">O que o GA4 não mostra</a></li><li><a href="#comece-por-aqui">Comece por aqui</a></li></ol></nav>
+    <div class="texto"><p>No GA4, a versão atual do Google Analytics, quatro relatórios resolvem a semana de uma empresa pequena: aquisição de tráfego, páginas de destino, páginas e telas, e eventos. Juntos eles respondem de onde a pessoa veio, onde ela chegou, o que viu e se fez o que você queria.</p>
+<p>O resto pode esperar uma pergunta específica.</p>
+<h2 id="antes-da-rotina-no-ga4-marque-o-que-e-resultado">Antes da rotina no GA4, marque o que é resultado</h2>
+<p>O GA4 só sabe o que importa se você avisar. Clique no WhatsApp, envio de formulário e compra precisam ser medidos como eventos, e os principais precisam ser <a href="https://support.google.com/analytics/answer/13128484?hl=pt-BR" target="_blank" rel="noopener">marcados como evento principal</a>. Em <strong>Administrador</strong>, dentro de Exibição de dados, clique em <strong>Eventos</strong> e use a estrela ao lado do evento.</p>
+<p>A marcação não muda o histórico, então faça logo. Quem instala o medidor pode configurar isso com o <a href="../google-tag-manager/">Google Tag Manager</a>.</p>
+<h2 id="aquisicao-de-trafego-de-onde-veio">Aquisição de tráfego: de onde veio</h2>
+<p>Caminho no GA4: <a href="https://support.google.com/analytics/answer/12923437?hl=pt-BR" target="_blank" rel="noopener">Relatórios, Aquisição, Aquisição de tráfego</a>. Ele separa as visitas por canal, como busca orgânica, anúncio, rede social e acesso direto.</p>
+<p>Olhe três colunas: sessões, taxa de engajamento e eventos principais. A pergunta é qual canal traz contato, além de visita. Um canal pode encher o site e não gerar uma mensagem sequer.</p>
+<h2 id="pagina-de-destino-onde-a-pessoa-chegou">Página de destino: onde a pessoa chegou</h2>
+<p>Em Relatórios, Engajamento, <a href="https://support.google.com/analytics/answer/12931766?hl=pt-BR" target="_blank" rel="noopener">Página de destino</a>. É a primeira página de cada visita.</p>
+<p>Procure a página que recebe muita gente e quase nenhum evento principal. Ela é a candidata a ajuste: título diferente do anúncio, botão escondido, texto que não responde a dúvida. O artigo sobre <a href="../pagina-que-transforma-clique-em-contato/">página que transforma clique em contato</a> ajuda nessa revisão.</p>
+<h2 id="paginas-e-telas-o-que-foi-visto">Páginas e telas: o que foi visto</h2>
+<p>O relatório <a href="https://support.google.com/analytics/answer/12926732?hl=pt-BR" target="_blank" rel="noopener">Páginas e telas</a>, também em Engajamento, mostra visualizações e tempo de engajamento de cada página, não só da primeira.</p>
+<p>Serve pra descobrir interesse. Se muita gente abre a página de prazo ou de formas de pagamento, essa informação merece subir pra página principal.</p>
+<h2 id="eventos-o-botao-esta-funcionando">Eventos: o botão está funcionando?</h2>
+<p>Em Relatórios, Engajamento, Eventos, confira se os eventos principais continuam chegando. Um zero repentino costuma ser defeito: botão trocado, formulário quebrado, medidor que saiu do ar numa atualização do site. Teste você mesmo antes de culpar o anúncio.</p>
+<h2 id="como-fazer-em-quinze-minutos">Como fazer em quinze minutos</h2>
+<p>Escolha um dia fixo. No seletor de data, no canto superior direito, marque os últimos 7 dias e ative a comparação com o <a href="https://support.google.com/analytics/answer/13412290?hl=pt-BR" target="_blank" rel="noopener">período anterior</a>.</p>
+<p>Não olhe o dia de hoje. A ajuda do Analytics informa que <a href="https://support.google.com/analytics/answer/11198161?hl=pt-BR" target="_blank" rel="noopener">o processamento dos dados pode levar de 24 a 48 horas</a>, e os números recentes ainda mudam. Terminar o intervalo dois dias atrás resolve.</p>
+<p>Anote numa planilha simples:</p>
+<p>| semana | canal que mais trouxe contato | página com mais saída sem ação | o que vou mudar | |---|---|---|---|</p>
+<p>Uma mudança por semana já é bastante. Com pouca visita, uma diferença de três contatos pode ser só acaso, então espere juntar algumas semanas antes de trocar tudo.</p>
+<h2 id="o-que-o-ga4-nao-mostra">O que o GA4 não mostra</h2>
+<p>Ele registra o clique no WhatsApp, mas não sabe se virou conversa nem venda. Pra fechar a conta, cruze com o que o atendimento anotou. Se a sua empresa ainda não anota, uma planilha com data, nome, origem e resultado já serve. Pra quem está conhecendo a ferramenta, o <a href="../google-analytics/">guia do Google Analytics</a> vem antes desta rotina.</p>
+<h2 id="comece-por-aqui">Comece por aqui</h2>
+<p>Abra o relatório de eventos e veja se o contato do seu site aparece lá. Se não aparece, essa é a tarefa da semana. Sem ela, os outros três relatórios contam visita e mais nada.</p>
+      <aside class="chamada"><h2>Quer que alguém olhe a sua conta?</h2><p>Nathan Schwab. Gestor de tráfego em Curitiba e fundador da NSC Marketing. Cuida de campanhas no Google Ads e no Meta Ads todos os dias.</p>
+      <a class="botao" href="https://wa.me/554187253783?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20queria%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp</a></aside>
+      <p class="partilha"><a href="https://wa.me/?text=GA4%3A%20os%20relat%C3%B3rios%20que%20valem%20a%20pena%20abrir%20toda%20semana%20https%3A//nscmarketing.com.br/blog/ga4/" target="_blank" rel="noopener">Mandar o artigo pra alguém</a><button type="button" class="copiar" data-url="https://nscmarketing.com.br/blog/ga4/">Copiar link</button></p>
+    </div>
+  </div>
+</article>
+<section class="escuro"><div class="larg"><h2 class="tit">Ler depois</h2><div class="depois"><article class="manchete media"><a class="foto" href="../../blog/4-ps-do-marketing/" tabindex="-1" aria-hidden="true"><img class="" src="../../assets/img/4-ps-do-marketing.jpg" alt="" width="1200" height="675" loading="lazy"></a><h3><a href="../../blog/4-ps-do-marketing/">4 Ps do marketing: produto, preço, praça e promoção numa empresa pequena</a></h3><p class="assina"><span>Nathan Schwab</span> <time datetime="2026-12-21">21 de dezembro de 2026</time> <span class="min">4 min</span></p></article><article class="manchete media"><a class="foto" href="../../blog/como-funciona-o-trafego-pago/" tabindex="-1" aria-hidden="true"><img class="" src="../../assets/img/como-funciona-o-trafego-pago.jpg" alt="" width="1200" height="675" loading="lazy"></a><h3><a href="../../blog/como-funciona-o-trafego-pago/">Tráfego pago: como funciona o leilão que decide quem aparece</a></h3><p class="assina"><span>Nathan Schwab</span> <time datetime="2026-12-21">21 de dezembro de 2026</time> <span class="min">4 min</span></p></article><article class="manchete media"><a class="foto" href="../../blog/curso-de-marketing-digital/" tabindex="-1" aria-hidden="true"><img class="" src="../../assets/img/curso-de-marketing-digital.jpg" alt="" width="1200" height="675" loading="lazy"></a><h3><a href="../../blog/curso-de-marketing-digital/">Curso de marketing digital: como escolher um que valha o seu tempo</a></h3><p class="assina"><span>Nathan Schwab</span> <time datetime="2026-12-21">21 de dezembro de 2026</time> <span class="min">4 min</span></p></article></div></div></section>
+</main>
+<footer class="rodape">
+  <div class="larg">
+    <div class="rodape-cols">
+      <p class="rodape-desc">Gestão de Google Ads e Meta Ads pra empresa que vende pelo WhatsApp. Você fala direto com quem mexe na campanha.</p>
+      <div><h2>Blog</h2><ul><li><a href="../../blog/tema/fundamentos/">Fundamentos</a></li><li><a href="../../blog/tema/google-ads/">Google Ads</a></li><li><a href="../../blog/tema/meta-ads/">Meta Ads</a></li><li><a href="../../blog/tema/vendas/">Vendas</a></li><li><a href="../../blog/tema/conteudo/">Conteúdo</a></li><li><a href="../../blog/tema/negocio/">Negócio</a></li><li><a href="../../blog/tema/ia/">IA no marketing</a></li><li><a href="../../blog/tema/livros/">Livros</a></li></ul></div>
+      <div><h2>Contato</h2><ul>
+        <li><a href="https://wa.me/554187253783?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20queria%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp (41) 8725-3783</a></li>
+        <li><a href="https://instagram.com/nscmarketing.com.br" target="_blank" rel="noopener">@nscmarketing.com.br</a></li>
+        <li><a href="mailto:nathanschwab@nscmarketing.com.br">nathanschwab@nscmarketing.com.br</a></li></ul></div>
+      <div><h2>Site</h2><ul><li><a href="../../privacidade/">Privacidade</a></li><li><a href="../../termos/">Termos de uso</a></li><li><a href="../../feed.xml">RSS</a></li></ul></div>
+    </div>
+    <p class="rodape-fim">&copy; 2026 NSC Marketing. Curitiba, PR.</p>
+  </div>
+</footer>
+<a class="zap" href="https://wa.me/554187253783?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20queria%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="../../assets/site.js?v=20261221181934" defer></script>
+</body>
+</html>

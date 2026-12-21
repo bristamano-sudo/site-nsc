@@ -726,6 +726,25 @@ section#clientes{scroll-margin-top:-1px}
 .jan-topo span{flex:1;margin-left:10px;height:24px;display:flex;align-items:center;padding:0 12px;border-radius:7px;background:#fff;font-size:12.5px;color:#5e5e5e}
 .jan-corpo{position:relative;height:330px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .jan-corpo [data-q]{transform:translateY(10px)}.jan-corpo [data-q].on{transform:none}
+/* chatgpt: conversa com assistente de IA genérico que cita a NSC (sem logo de nenhuma IA) */
+.jan-ia .jan-corpo{height:auto;min-height:330px;padding:16px 16px 12px}
+.ia-chat{display:flex;flex-direction:column;gap:12px;height:100%}
+.ia-eu{align-self:flex-end;max-width:82%;padding:10px 14px;border-radius:16px 16px 4px 16px;background:#0a0a0a;color:#fff;font-size:13.5px;line-height:1.35}
+.ia-resp{position:relative;display:grid;gap:8px}
+.ia-busca{position:absolute;top:0;left:0;display:flex;align-items:center;gap:4px;font-size:12.5px;color:#7a7a7a}
+.ia-busca i{width:6px;height:6px;border-radius:50%;background:#9a9a9a;animation:ba-pisca 1s infinite}.ia-busca i:nth-child(2){animation-delay:.2s}.ia-busca i:nth-child(3){animation-delay:.4s;margin-right:4px}
+.ia-intro{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#0a0a0a}
+.ia-ico{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0a0a0a;color:#fff;flex:none}
+.ia-item{display:grid;gap:3px;padding:10px 12px;border-radius:10px;background:#f3f3f3;font-size:12.5px;line-height:1.35;color:#3a3a3a}
+.ia-item b{font-size:13.5px;color:#0a0a0a}
+.ia-nosso{background:#fff;border:1.5px solid #0a0a0a;box-shadow:0 8px 22px rgb(0 0 0/.12)}
+.ia-nosso em{justify-self:start;display:inline-flex;align-items:center;gap:5px;margin-top:3px;padding:3px 9px;border-radius:99px;background:#ececec;font-style:normal;font-size:11.5px;color:#0a0a0a;transform:none!important}
+.ia-nosso em.on{background:#0a0a0a;color:#fff;transition:background .3s,color .3s}
+.anim-passos .ia-nosso em[data-q]{opacity:1}
+.ia-cinza b i,.ia-cinza span i{display:block;height:9px;border-radius:4px;background:#dcdcdc}
+.ia-cinza b i{width:38%;height:11px;background:#cfcfcf}.ia-cinza span{display:grid;gap:5px}.ia-cinza span i{width:86%}.ia-cinza span i+i{width:58%}
+.ia-campo{margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 6px 0 14px;border-radius:99px;border:1px solid #dcdcdc;font-size:12.5px;color:#8a8a8a}
+.ia-campo i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0a0a0a;color:#fff}.ia-campo svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
 .st-nav{display:flex;align-items:center;gap:10px}.st-nav i{width:44px;height:14px;border-radius:4px;background:#0a0a0a;margin-right:auto}.st-nav span{width:40px;height:8px;border-radius:4px;background:#d4d4d4}
 .st-hero{display:grid;gap:8px;padding:22px 18px;border-radius:10px;background:#0a0a0a}
 .st-hero i{display:block;height:14px;border-radius:4px;background:#fff;width:70%}.st-hero i:nth-child(2){width:52%}.st-hero i:nth-child(3){height:8px;width:60%;background:#7a7a7a;margin-top:4px}

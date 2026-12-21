@@ -35,12 +35,14 @@
   var nav = performance.getEntriesByType('navigation')[0];
   if (!nav || nav.type !== 'reload') abreServico();
 
-  // passagem pro blog: a cortina cobre a tela, a página troca por baixo e ela sai do outro lado
-  var html = document.documentElement, doBlog = /\/blog\//;
-  if (!doBlog.test(location.pathname) && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  // passagem pro blog e pras páginas de serviço: a cortina cobre a tela, a página troca por baixo e ela sai do outro lado
+  var html = document.documentElement, doBlog = /\/blog\//, doServ = /\/servicos\/[^/]+\//, noBlog = doBlog.test(location.pathname);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     var praBlog = function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
-      return a && a.origin === location.origin && doBlog.test(a.pathname) && !a.target ? a : null;
+      if (!a || a.origin !== location.origin || a.target) return null;
+      if (doServ.test(a.pathname) && a.pathname !== location.pathname) return a; // outro serviço, de qualquer página
+      return !noBlog && doBlog.test(a.pathname) ? a : null; // blog, só vindo de fora dele
     };
     var adianta = function (e) {
       var a = praBlog(e);

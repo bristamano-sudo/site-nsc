@@ -485,3 +485,10 @@ section#clientes{scroll-margin-top:-1px}
 .passos li:nth-child(4)::before{transition-delay:.36s}
 .passos li:nth-child(5)::before{transition-delay:.48s}
 @media (max-width:860px){.quem figure::after{transform:translateY(calc(12% + 12%*var(--p,.5)))}}
+/* tipo de empresa: segunda linha do blog e bloco no menu Blog */
+.tipos{align-items:center;order:3}
+@media (min-width:861px){.blog-cab>.temas:not(.tipos){flex-basis:100%}.blog-cab>.busca{order:4}}
+.tipos span{padding:8px 12px 8px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fraco);white-space:nowrap}
+.tipos a{font-size:14px}
+.sub .sub-rot{margin:6px 6px 0;padding:12px 8px 4px;border-top:1px solid rgb(255 255 255/.16);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9a9a9a}
+@media (max-width:860px){.tipos{order:0;margin-top:0}}

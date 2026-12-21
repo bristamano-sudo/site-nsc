@@ -410,6 +410,9 @@ section#clientes{scroll-margin-top:-1px}
 .menu-aberto .zap{display:none}
 @media (max-width:860px){.zap{width:56px;height:56px}.zap svg{width:30px}.rodape{padding-bottom:92px}}
 @media print{.zap{display:none}}
+/* tremida dos botões de WhatsApp: a cada 10 s (a primeira 2 s depois de abrir); usa rotate e translate soltos pra não brigar com o transform do hover. Desliga com movimento reduzido */
+@keyframes treme{0%,7%,100%{rotate:0deg;translate:0}1%{rotate:-7deg;translate:-2px 0}2%{rotate:6deg;translate:2px 0}3%{rotate:-5deg;translate:-2px 0}4%{rotate:4deg;translate:1px 0}5%{rotate:-2deg;translate:-1px 0}6%{rotate:1deg;translate:0}}
+@media (prefers-reduced-motion:no-preference){.topo-cta,.zap{animation:treme 10s 2s infinite}.topo-cta:hover,.zap:hover{animation-play-state:paused}}
 .cortina{--corte:40vh;position:fixed;z-index:30;top:0;left:calc(-1*var(--corte) - 5vw);width:calc(110vw + 2*var(--corte));height:100vh;display:grid;place-items:center;visibility:hidden;background:#8c8c8c;clip-path:polygon(var(--corte) 0,100% 0,calc(100% - var(--corte)) 100%,0 100%);transform:translateX(-101%)}
 .cortina::before{content:"";position:absolute;inset:0 5vw;background:#fff;clip-path:inherit}
 .cortina svg{position:relative;width:clamp(170px,24vw,340px);height:auto;fill:#0a0a0a}

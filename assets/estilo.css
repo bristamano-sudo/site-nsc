@@ -443,18 +443,18 @@ section#clientes{scroll-margin-top:-1px}
 }
 
 /* peças entre as seções: <i> é o corte branco, <b> é a peça preta que se solta */
-.corte{--p:.5;--s:clamp(64px,10.5vw,176px);--d:calc(var(--s)*(.1 + .4*var(--p)));position:relative;z-index:2;height:0;pointer-events:none}
+.corte{--p:.5;--s:clamp(64px,10.5vw,176px);--d:calc(var(--s)*.5*clamp(0,var(--p)/.8,1));position:relative;z-index:2;height:0;pointer-events:none}
 .corte i,.corte b{position:absolute;right:0;bottom:-1px;width:var(--s);height:var(--s);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .corte i{background:#fff}
-.corte b{background:var(--tinta);transform:translateY(var(--d))}
-.corte.maior{--s:clamp(84px,19vw,330px);--d:calc(var(--s)*(.06 + .26*var(--p)))}
+.corte b{background:var(--tinta);transform:translateY(var(--d)) scale(1.012);transform-origin:100% 100%} /* todas entram encaixadas e já vão se soltando enquanto sobem */
+.corte.maior{--s:clamp(84px,19vw,330px);--d:calc(var(--s)*.32*clamp(0,var(--p)/.8,1))}
 .corte.esq{--s:clamp(64px,21vw,360px);--d:calc(var(--s)*.26*clamp(0,var(--p)/.8,1))} /* encaixada quando o fim da seção entra na tela e já vai se soltando enquanto sobe */
 .corte.esq i,.corte.esq b{right:auto;left:0;clip-path:polygon(0 0,100% 100%,0 100%)}
 .corte.esq b{transform:translateY(var(--d)) scale(1.012);transform-origin:0 100%} /* um fio maior, pra não sobrar linha branca encaixada */
 .corte.vale{--s:clamp(112px,34vw,560px);--p:.15;--d:calc(var(--s)*-.2*clamp(0,1 - var(--p)/var(--fim,.88),1))} /* ao contrário das outras: chega solta e encaixa no preto */
 .corte.vale i,.corte.vale b{right:6vw;bottom:auto;top:-1px;height:calc(var(--s)/2);clip-path:polygon(0 0,100% 0,50% 100%)}
 .corte.vale b{top:0;transform:translateY(var(--d)) scale(1.012);transform-origin:50% 0} /* um fio maior, pra não sobrar linha branca quando encaixa */
-.corte.fim{--d:calc(var(--s)*(.08 + .2*var(--p)))}
+.corte.fim{--d:calc(var(--s)*.28*clamp(0,var(--p)/.8,1))}
 
 /* foto do Nathan: o canto cortado vira peça solta */
 .quem figure::after{content:"";position:absolute;right:0;bottom:0;width:22%;height:20%;background:url(img/nathan-schwab.webp) 100% 100%/437.06% 480.77% no-repeat #5a5a5a;clip-path:polygon(100% 0,100% 100%,0 100%);transform:translateY(calc(62%*clamp(0,var(--p,.5)/.8,1))) scale(1.04);transform-origin:100% 100%} /* entra encaixada e já vai se soltando, igual à da seção de empresas */

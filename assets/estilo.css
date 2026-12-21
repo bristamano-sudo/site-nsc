@@ -457,7 +457,7 @@ section#clientes{scroll-margin-top:-1px}
 .corte.fim{--d:calc(var(--s)*(.08 + .2*var(--p)))}
 
 /* foto do Nathan: o canto cortado vira peça solta */
-.quem figure::after{content:"";position:absolute;right:0;bottom:0;width:22%;height:20%;background:var(--tinta);clip-path:polygon(100% 0,100% 100%,0 100%);transform:translateY(calc(14% + 46%*var(--p,.5)))}
+.quem figure::after{content:"";position:absolute;right:0;bottom:0;width:22%;height:20%;background:url(img/nathan-schwab.webp) 100% 100%/437.06% 480.77% no-repeat #5a5a5a;clip-path:polygon(100% 0,100% 100%,0 100%);transform:translateY(calc(62%*clamp(0,var(--p,.5)/.8,1))) scale(1.04);transform-origin:100% 100%} /* entra encaixada e já vai se soltando, igual à da seção de empresas */
 
 /* blog e artigos: o fim do preto, antes do rodapé */
 #conteudo{position:relative}
@@ -485,7 +485,7 @@ section#clientes{scroll-margin-top:-1px}
 .passos li:nth-child(3)::before{transition-delay:.24s}
 .passos li:nth-child(4)::before{transition-delay:.36s}
 .passos li:nth-child(5)::before{transition-delay:.48s}
-@media (max-width:860px){.quem figure::after{transform:translateY(calc(12% + 12%*var(--p,.5)))}}
+@media (max-width:860px){.quem figure::after{transform:translateY(calc(26%*clamp(0,var(--p,.5)/.8,1))) scale(1.04)}}
 /* tipo de empresa: segunda linha do blog e bloco no menu Blog */
 .tipos{align-items:center;order:3}
 @media (min-width:861px){.blog-cab>.temas:not(.tipos){flex-basis:100%}.blog-cab>.busca{order:4}}

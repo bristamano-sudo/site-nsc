@@ -61,7 +61,7 @@
         try { sessionStorage.setItem('cortina', Date.now()); } catch (x) {}
         location.href = a.href;
         setTimeout(function () { html.classList.remove('cobre'); }, 8000); // a página não veio: devolve a tela
-      }, 1140); // tempo da cortina cobrir e das três peças da logo encaixarem
+      }, 1680); // tempo da cortina cobrir (0,7 s) e das três peças da logo encaixarem (até 1,66 s)
     });
     // voltou pelo botão do navegador: a página guardada não pode voltar coberta
     addEventListener('pageshow', function (e) { if (e.persisted) html.classList.remove('cobre'); });

@@ -173,7 +173,7 @@
   }
 
   // a logo em pedaços: a peça solta no fim de cada parte se afasta conforme a página rola (--p de 0 a 1)
-  var pecas = [].slice.call(document.querySelectorAll('.corte,.quem figure'));
+  var pecas = [].slice.call(document.querySelectorAll('.corte'));
   if (pecas.length && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     var pedePeca = 0, vale = document.querySelector('.corte.vale'), solta = function () {
       pedePeca = 0;

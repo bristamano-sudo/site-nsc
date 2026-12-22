@@ -809,9 +809,6 @@ section#clientes{scroll-margin-top:-1px}
 
 /* dobra do Motor de Aquisição. Sem script, com movimento reduzido ou economia de dados fica parada, com as seis explicações e a foto do carro.
    Com .vivo (site.js) o palco gruda na tela, uma explicação aparece por vez e os quadros do carro (carro3d/render.py) passam com a rolagem. */
-.motor{padding-top:var(--vao)}
-.motor-cab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,6vw,96px);align-items:end;padding-bottom:clamp(48px,6vw,88px)}
-.motor-cab p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:46ch;text-wrap:pretty}
 .motor-palco{background:var(--tinta);color:#fff}
 .motor-fixo{padding-top:clamp(48px,6vw,88px);background:radial-gradient(70% 80% at 68% 58%,#5a5c60 0,#2b2c2f 46%,#0a0a0a 100%)}
 .motor-nomes,.motor-tela{display:none}
@@ -828,6 +825,9 @@ section#clientes{scroll-margin-top:-1px}
 .motor.vivo.pronto .motor-tela{opacity:1}
 .motor-tela.solta{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .motor.vivo .motor-fixo::before{content:"";position:absolute;z-index:1;inset:0 auto auto 0;width:58vw;height:calc(var(--topo,60svh) + 110px);background:linear-gradient(90deg,rgba(10,10,10,.82) 45%,rgba(10,10,10,.36) 76%,transparent);-webkit-mask:linear-gradient(#000 calc(100% - 150px),transparent);mask:linear-gradient(#000 calc(100% - 150px),transparent);pointer-events:none} /* peça que passa atrás do texto escurece */
+.motor-fixo{position:relative}
+.motor-fixo>.larg{position:relative;z-index:1}
+.motor-fixo::after{content:"";position:absolute;inset:0 0 auto;height:clamp(120px,26svh,240px);background:linear-gradient(#0a0a0a,rgba(10,10,10,.55) 40%,transparent);pointer-events:none} /* emenda com o preto da abertura */
 .motor.vivo .motor-fixo>.larg{position:relative;z-index:1}
 .motor.vivo .motor-nomes{display:flex;flex-wrap:wrap;gap:4px clamp(12px,1.6vw,24px);max-width:40vw;font-size:clamp(13px,1.1vw,16px);font-weight:600;color:#a3a3a3}
 .motor-nomes span{padding-bottom:5px;border-bottom:3px solid #4a4a4a;transition:color .3s,border-color .3s}
@@ -850,7 +850,6 @@ section#clientes{scroll-margin-top:-1px}
 .carrinho{position:absolute;left:0;bottom:-1px;width:var(--cw);max-width:none;will-change:transform}
 #processo{overflow-x:clip}
 @media (max-width:860px){
-  .motor-cab{grid-template-columns:minmax(0,1fr)}
   .motor-pecas{grid-template-columns:minmax(0,1fr)}
   .motor.vivo .motor-palco{height:calc(100svh + 330vh)}
   .motor.vivo .motor-fixo{padding-top:84px}

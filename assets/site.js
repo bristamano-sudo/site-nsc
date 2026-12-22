@@ -188,7 +188,8 @@
   }
 
   // Motor de Aquisição: o palco gruda na tela e a rolagem passa os quadros da montagem do motor e do carro.
-  // Os quadros são gravados no PC (carro3d/render.py) e vêm num arquivo só: assets/carro-pc.bin ou carro-cel.bin.
+  // Os quadros são gravados no PC (carro3d/render.py) e vêm num arquivo só: assets/carro-pc.nsv ou carro-cel.nsv, em blocos
+  // de vídeo de 8 quadros que abrem sozinhos. Navegador sem VideoDecoder usa o .bin, com menos quadros e em fotos.
   // Depois o carrinho segue pelas linhas entre as seções (.via). Tudo anda pra trás quando a página sobe.
   // Sem script, com movimento reduzido ou economia de dados fica a versão parada: os textos e a foto do carro pronto.
   var motor = document.querySelector('.motor'), endereco = document.currentScript ? document.currentScript.src : 'assets/site.js';
@@ -198,28 +199,57 @@
     var paineis = [].slice.call(lista.children), nomes = [].slice.call(motor.querySelectorAll('.motor-nomes span'));
     var PARTES = 8.6, W, H, q = null, alvo = 0, quadroM = 0, atualP = -1, lapis = tela.getContext('2d');
     var vivo = !!(window.createImageBitmap && window.ReadableStream && window.fetch) && !(navigator.connection && navigator.connection.saveData);
-    var filme = null, blobs = [], prontas = {}, abrindo = {}, noAr = -1, formato = innerWidth > 860 ? 'pc' : 'cel', RAIO = 7;
+    var filme = null, blobs = [], prontas = {}, abrindo = {}, noAr = -1, formato = innerWidth > 860 ? 'pc' : 'cel';
+    var filmado = false, B = 1, rumo = 1, dec = null, quem = '', criando = [], falhas = 0, veloz = 0, hora = 0; // B: quadros por bloco (1 nas fotos)
     var entre = function (x, a, b) { return Math.max(0, Math.min(1, (x - a) / (b - a))); };
-    // guarda abertos só os quadros perto de onde a pessoa está; os outros ficam comprimidos
-    var abre = function (i) {
-      if (abrindo[i] || prontas[i] || !blobs[i]) return;
-      abrindo[i] = true;
-      createImageBitmap(blobs[i]).then(function (im) { delete abrindo[i]; prontas[i] = im; pedeM(); }, function () { delete abrindo[i]; });
+    var largaIm = function (k) { if (prontas[k].close) prontas[k].close(); delete prontas[k]; };
+    var guarda = function (i, im) { if (prontas[i]) largaIm(i); prontas[i] = im; pedeM(); };
+    // abre um bloco: uma foto, ou 8 quadros de vídeo (um bloco por vez, o decodificador é um só)
+    var abre = function (b) {
+      if (abrindo[b] || !blobs[b] || (filmado && Object.keys(abrindo).length)) return;
+      var k, falta = false; for (k = b * B; k < Math.min(filme.n, (b + 1) * B); k++) if (!prontas[k]) falta = true;
+      if (!falta) return;
+      abrindo[b] = true;
+      if (!filmado) { createImageBitmap(blobs[b]).then(function (im) { delete abrindo[b]; guarda(b, im); }, function () { delete abrindo[b]; }); return; }
+      try {
+        if (!dec || dec.state === 'closed') {
+          dec = new VideoDecoder({
+            output: function (f) {
+              var i = f.timestamp;
+              criando.push(createImageBitmap(f).catch(function () { var c = document.createElement('canvas'); c.width = filme.w; c.height = filme.h; c.getContext('2d').drawImage(f, 0, 0); return c; })
+                .then(function (im) { f.close(); guarda(i, im); }));
+            }, error: function () { } // o flush abaixo também falha e cuida disso
+          });
+          dec.configure({ codec: filme.codec, codedWidth: filme.w, codedHeight: filme.h, optimizeForLatency: true, hardwareAcceleration: quem });
+        }
+        blobs[b].forEach(function (d, k) { dec.decode(new EncodedVideoChunk({ type: k ? 'delta' : 'key', timestamp: b * B + k, data: d })); });
+        dec.flush().then(function () { return Promise.all(criando.splice(0)); }).then(function () { falhas = 0; delete abrindo[b]; pedeM(); }, tropeca);
+      } catch (e) { tropeca(); }
+    };
+    // o navegador pode fechar o decodificador de uma aba parada: abre outro. Se não abrir em 3 tentativas, vai de fotos
+    var tropeca = function () {
+      abrindo = {}; criando = []; try { dec.close(); } catch (e) { } dec = null;
+      if (++falhas < 3) return pedeM();
+      if (!filmado) return;
+      filmado = false; filme = null; blobs = []; noAr = -1; Object.keys(prontas).forEach(largaIm); baixa();
     };
     var pinta = function () {
       if (!filme) return;
       var i = Math.round((q - filme.q0) / (filme.q1 - filme.q0) * (filme.n - 1)); i = Math.max(0, Math.min(filme.n - 1, i));
-      var d, k, perto = -1; // o mais próximo que já abriu
+      if (alvo !== q) rumo = alvo > q ? 1 : -1;
+      var d, k, perto = -1, b = Math.floor(i / B), nb = Math.ceil(filme.n / B), raio = filmado ? 1 : 7; // perto: o mais próximo que já abriu
       for (d = 0; d < filme.n && perto < 0; d++) { if (prontas[i - d]) perto = i - d; else if (prontas[i + d]) perto = i + d; }
-      for (d = 0; d <= RAIO; d++) { abre(i + d); abre(i - d); }
-      if (!blobs[i]) for (d = 1; d < 17; d++) { if (blobs[i - d]) { abre(i - d); break; } if (blobs[i + d]) { abre(i + d); break; } }
-      for (k in prontas) if (Math.abs(k - i) > RAIO + 3 && +k !== perto) { prontas[k].close(); delete prontas[k]; }
+      // guarda abertos só os quadros perto de onde a pessoa está, com folga pro lado em que ela vai; os outros ficam comprimidos
+      for (k in prontas) { d = Math.floor(k / B) - b; if (Math.abs(d) > raio + (filmado ? 0 : 3) && d !== 2 * rumo && +k !== perto) largaIm(k); }
+      for (d = 0; d <= raio; d++) { abre(b + d * rumo); abre(b - d * rumo); }
+      if (filmado) abre(b + 2 * rumo);
+      if (!blobs[b]) for (d = 1; d < nb; d++) { if (blobs[b - d]) { abre(b - d); break; } if (blobs[b + d]) { abre(b + d); break; } }
       if (perto < 0 || perto === noAr) return;
       noAr = perto; lapis.drawImage(prontas[perto], 0, 0, tela.width, tela.height); motor.classList.add('pronto');
     };
     var desiste = function () { if (filme && Object.keys(blobs).length > 8) return; vivo = false; filme = null; motor.classList.remove('vivo', 'pronto'); };
     var baixa = function () {
-      fetch(endereco.replace(/site\.js.*/, 'carro-' + formato + '.bin') + (endereco.split('?')[1] ? '?' + endereco.split('?')[1] : '')).then(function (r) {
+      fetch(endereco.replace(/site\.js.*/, 'carro-' + formato + (filmado ? '.nsv' : '.bin')) + (endereco.split('?')[1] ? '?' + endereco.split('?')[1] : '')).then(function (r) {
         if (!r.ok || !r.body) throw 0;
         // lê conforme chega: o arquivo começa pelos quadros espaçados, então dá pra rolar bem antes do fim
         var le = r.body.getReader(), junto = new Uint8Array(0), n = 0;
@@ -228,9 +258,14 @@
             if (x.value) { var novo = new Uint8Array(junto.length + x.value.length); novo.set(junto); novo.set(x.value, junto.length); junto = novo; }
             if (!filme && junto.length > 4) {
               var t = new DataView(junto.buffer, junto.byteOffset).getUint32(0, true);
-              if (junto.length >= 4 + t) { filme = JSON.parse(new TextDecoder().decode(junto.subarray(4, 4 + t))); junto = junto.slice(4 + t); tela.width = filme.w; tela.height = filme.h; medeM(); }
+              if (junto.length >= 4 + t) { filme = JSON.parse(new TextDecoder().decode(junto.subarray(4, 4 + t))); junto = junto.slice(4 + t); B = filme.bloco || 1; tela.width = filme.w; tela.height = filme.h; motor.dataset.modo = filmado ? 'video' : 'fotos'; medeM(); }
             }
-            var ini = 0; while (filme && n < filme.n && junto.length - ini >= filme.tam[n]) { blobs[filme.ordem[n]] = new Blob([junto.slice(ini, ini + filme.tam[n])], { type: 'image/webp' }); ini += filme.tam[n]; n++; }
+            var ini = 0, soma = function (a, b) { return a + b; };
+            while (filme && n < filme.ordem.length) {
+              var tam = [].concat(filme.tam[n]); if (junto.length - ini < tam.reduce(soma)) break;
+              var partes = tam.map(function (z) { ini += z; return junto.slice(ini - z, ini); });
+              blobs[filme.ordem[n]] = filmado ? partes : new Blob(partes, { type: 'image/webp' }); n++;
+            }
             if (ini) { junto = junto.slice(ini); pedeM(); }
             if (!x.done) return mais();
           });
@@ -240,7 +275,14 @@
     if (vivo) {
       motor.classList.add('vivo');
       // só baixa quando a pessoa começa a rolar (ou depois de 3 s parada), pra não disputar com a abertura da página
-      var comeca = function () { if (!comeca.foi) { comeca.foi = true; ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { removeEventListener(e, comeca); }); baixa(); } };
+      var comeca = function () { if (!comeca.foi) { comeca.foi = true; ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { removeEventListener(e, comeca); });
+        if (!window.VideoDecoder) return baixa();
+        // pelo processador primeiro: pela placa de vídeo cada bloco segurava a tela por uns 50 ms
+        var testa = function (jeito) {
+          return VideoDecoder.isConfigSupported({ codec: 'avc1.64002a', codedWidth: 1440, codedHeight: 860, hardwareAcceleration: jeito }).then(function (x) { if (x.supported) { filmado = true; quem = jeito; } }, function () { });
+        };
+        testa('prefer-software').then(function () { return filmado || testa('no-preference'); }).then(baixa);
+      } };
       ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { addEventListener(e, comeca, { passive: true }); });
       if (scrollY > 40) comeca(); else addEventListener('load', function () { setTimeout(comeca, 3000); });
     }
@@ -269,8 +311,11 @@
       quadroM = 0; var mais = false, r = palco.getBoundingClientRect();
       alvo = r.top > 0 ? -Math.min(1, r.top / H) : Math.min(1, -r.top / (r.height - H * .5)) * PARTES; // negativo: ainda chegando na tela. O fim da saída já é com o palco solto, subindo
       if (vivo && (r.top < innerHeight * 1.5 && r.bottom > 0 || q === null)) {
-        q = q === null || Math.abs(alvo - q) < .002 ? alvo : q + (alvo - q) * .16; if (q !== alvo) mais = true; desenha();
-      } else q = alvo;
+        // segue a rolagem como uma mola sem balanço: acelera e freia com peso, igual em monitor de 60 ou de 144 Hz
+        var agora = performance.now(), dt = Math.min(.05, Math.max(.001, (agora - hora) / 1000)), x = q - alvo, MOLA = 15, e = Math.exp(-MOLA * dt), v = (veloz + MOLA * x) * dt; hora = agora;
+        if (q === null || Math.abs(x) < .002 && Math.abs(veloz) < .02) { q = alvo; veloz = 0; } else { q = alvo + (x + v) * e; veloz = (veloz - MOLA * v) * e; mais = true; }
+        desenha();
+      } else { q = alvo; veloz = 0; }
       vias.forEach(function (v) {
         var b = v.el.getBoundingClientRect().bottom / innerHeight;
         if (b < -.2 || b > 1.3) { v.t = -1; return; }

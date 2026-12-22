@@ -22,7 +22,6 @@ button,input{font:inherit;color:inherit}
 .pular:focus{left:12px;top:12px}
 section[id]{scroll-margin-top:24px}
 section#quem{scroll-margin-top:96px}
-.serv[id]{scroll-margin-top:112px}
 
 .tit,.hero h1,.manchete h2,.blog h1,.art-cab h1{font-stretch:62%;font-weight:900;line-height:.94;letter-spacing:-.008em;text-wrap:balance}
 .tit{font-size:clamp(44px,6.2vw,88px);max-width:15ch}
@@ -122,6 +121,18 @@ section#quem{scroll-margin-top:96px}
 .gira.falha>.frase{visibility:hidden}
 .gira .fatia{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none;will-change:transform}
 .hero-lado p{font-size:19px;line-height:1.45;margin-bottom:22px}
+.giro{display:block;width:fit-content;margin:6px 0 8px}
+.giro-nome{display:block;font-size:min(11.8vw,clamp(42px,3.3vw,47px));font-weight:900;font-stretch:62%;line-height:1.1;word-spacing:.06em;white-space:nowrap}
+.giro-nome svg{display:inline-block;width:.56em;height:.56em;margin:0 .01em;vertical-align:-.02em;fill:none;stroke:#fff;stroke-width:9;animation:giro-roda 8s linear infinite}
+.giro-nome circle:first-child{stroke-width:20}
+.giro-rpm{display:block;position:relative;height:14px;margin-top:3px;background:repeating-linear-gradient(90deg,#3d3d3d 0 4px,transparent 4px 9px);clip-path:polygon(0 62%,100% 0,100% 100%,0 100%)}
+.giro-rpm i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 9px);clip-path:inset(0 38% 0 0);animation:giro-rpm 8s linear infinite}
+.giro:hover .giro-nome svg{animation-duration:2s}
+.giro:hover .giro-rpm i{animation:giro-corte .16s steps(2) infinite}
+@keyframes giro-roda{0%{transform:rotate(0)}14%{transform:rotate(1440deg)}100%{transform:rotate(2880deg)}}
+@keyframes giro-rpm{0%{clip-path:inset(0 100% 0 0)}5%{clip-path:inset(0 30% 0 0)}6.5%{clip-path:inset(0 46% 0 0)}12%{clip-path:inset(0 0 0 0)}14%{clip-path:inset(0 3% 0 0)}20%{clip-path:inset(0 66% 0 0)}28%{clip-path:inset(0 60% 0 0)}38%{clip-path:inset(0 65% 0 0)}50%{clip-path:inset(0 59% 0 0)}62%{clip-path:inset(0 64% 0 0)}76%{clip-path:inset(0 60% 0 0)}90%{clip-path:inset(0 65% 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes giro-corte{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 7% 0 0)}}
+@media (prefers-reduced-motion:reduce){.giro-nome svg,.giro .giro-rpm i,.giro:hover .giro-rpm i{animation:none}}
 @media (prefers-reduced-motion:no-preference){
   .hero-marca>path{animation:encaixa .8s cubic-bezier(.16,1,.3,1) backwards}
   .hero-marca>path:nth-child(1){--x:-340px;--y:-343px}
@@ -133,18 +144,9 @@ section#quem{scroll-margin-top:96px}
 /* serviços */
 .faixa{padding-block:var(--vao)}
 .gelo{background:var(--gelo)}
-.servs{margin-top:clamp(36px,5vw,64px);border-top:3px solid var(--tinta)}
-.serv{border-bottom:1px solid var(--linha)}
-.serv summary{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 28px;gap:16px 40px;align-items:center;padding:22px 0;cursor:pointer;list-style:none;transition:color .15s}
 summary::-webkit-details-marker{display:none}
-.serv h3{font-size:clamp(28px,3.3vw,46px);font-weight:800;font-stretch:84%;line-height:1.02;letter-spacing:-.02em}
-.serv summary p{color:var(--fraco)}
-.serv h3{transition:transform .25s cubic-bezier(.16,1,.3,1)}
-.serv summary:hover h3{transform:translateX(14px)}
 .sinal{width:22px;height:22px;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat;justify-self:end;flex:none}
 [open]>summary .sinal{background-size:100% 3px,3px 0}
-.serv ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;margin-left:calc((100% - 108px)*.5349 + 40px);padding:2px 68px 30px 0}
-.serv li{padding-top:10px;border-top:1px solid var(--linha);font-size:16px;line-height:1.4}
 
 
 /* processo */
@@ -337,9 +339,6 @@ summary::-webkit-details-marker{display:none}
   .quem-in{gap:0}
   .quem-txt{padding:26px 0 0}
   .hero h1{font-size:clamp(50px,min(17.5vw,10.4vh),104px)}
-  .serv summary{grid-template-columns:1fr 22px;gap:6px 16px}
-  .serv summary p{grid-column:1/-1;grid-row:2}
-  .serv ul{margin-left:0;padding-right:0;grid-template-columns:1fr}
   .temas{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + var(--lado) + 12px);margin-right:calc(var(--lado)*-1);scrollbar-width:none}
   .busca{margin:0;width:100%}
   .busca input{width:100%}
@@ -470,15 +469,6 @@ section#clientes{scroll-margin-top:-1px}
 
 /* serviços: o preto entra na linha com a ponta cortada na diagonal */
 @media (hover:hover){
-  .serv summary{position:relative;isolation:isolate;transition:color .2s}
-  .serv summary::before{content:"";position:absolute;inset:-1px 0;z-index:-1;background:var(--tinta);clip-path:polygon(0 0,0 0,-120px 100%,0 100%);transition:clip-path .5s cubic-bezier(.16,1,.3,1)}
-  .serv summary:hover::before{clip-path:polygon(0 0,calc(100% + 120px) 0,100% 100%,0 100%)}
-  .serv summary:hover{color:#fff}
-  .serv summary p{transition:color .2s}
-  .serv summary:hover p{color:#d6d6d6}
-  .serv summary:hover h3{transform:translateX(24px)}
-  .serv .sinal{transition:transform .5s cubic-bezier(.16,1,.3,1)}
-  .serv summary:hover .sinal{transform:translateX(-24px)}
 }
 
 /* números da metodologia: cortados pela fenda da logo e cheios na diagonal quando aparecem */
@@ -499,7 +489,29 @@ section#clientes{scroll-margin-top:-1px}
 .sub .sub-rot{margin:6px 6px 0;padding:12px 8px 4px;border-top:1px solid rgb(255 255 255/.16);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9a9a9a}
 @media (max-width:860px){.tipos{order:0;margin-top:0}}
 /* páginas de serviço (servicos/<id>/): capa escura com a animação, passos, dúvidas, outros serviços */
-.serv-mais{display:inline-block;margin:0 0 30px calc((100% - 108px)*.5349 + 40px);font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+/* serviços da home: grade lida em Z (da esquerda pra direita, linha por linha). --i é a ordem de entrada */
+.servs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4vw,52px);border:solid var(--tinta);border-width:3px 0 0 1px}
+.servs li{display:grid;border:solid var(--tinta);border-width:0 1px 1px 0}
+.servs .serv-fim{grid-column:span 3}
+.serv{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:10px;min-height:176px;padding:20px 20px 22px;overflow:hidden;scroll-margin-top:112px;transition:color .2s}
+.serv::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tinta);clip-path:polygon(0 0,0 0,-120px 100%,0 100%);transition:clip-path .45s cubic-bezier(.16,1,.3,1)}
+.serv h3{padding-right:30px;font-size:clamp(25px,2.05vw,30px);font-weight:900;font-stretch:72%;line-height:1;letter-spacing:-.01em}
+.serv p{font-size:15.5px;line-height:1.4;color:var(--fraco);text-wrap:pretty;transition:color .2s}
+.serv-seta{position:absolute;right:16px;top:19px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.serv-fim .serv{justify-content:space-between;background:var(--tinta);color:#fff}
+.serv-fim h3{font-size:clamp(30px,3.6vw,54px);font-stretch:62%;max-width:14ch}
+.serv-fim p{font-size:17px;color:#d6d6d6}
+.serv-fim .serv-seta{width:34px;height:34px;right:20px;top:20px}
+@media (hover:hover){
+  .serv:hover{color:#fff}.serv:hover::before{clip-path:polygon(0 0,calc(100% + 120px) 0,100% 100%,0 100%)}
+  .serv:hover p{color:#d6d6d6}.serv:hover .serv-seta{transform:translate(4px,-4px)}
+  .serv-fim .serv::before{background:#fff}.serv-fim .serv:hover{color:var(--tinta)}.serv-fim .serv:hover p{color:var(--fraco)}
+}
+.servs.espera .serv>*{opacity:0;transform:translateY(14px)}
+.servs.cheio .serv>*{transition:opacity .45s calc(var(--i)*65ms),transform .6s calc(var(--i)*65ms) cubic-bezier(.16,1,.3,1)}
+@media (max-width:1100px){.servs{grid-template-columns:repeat(3,minmax(0,1fr))}.servs .serv-fim{grid-column:span 2}.serv{min-height:150px;padding:18px 16px 20px}}
+@media (max-width:700px){.servs{grid-template-columns:repeat(2,minmax(0,1fr))}.servs .serv-fim{grid-column:auto}.serv-fim h3{max-width:none}}
+@media (max-width:620px){.serv{min-height:92px;padding:14px 12px;justify-content:space-between}.serv h3{font-size:22px;padding-right:20px}.serv p{display:none}.serv-seta{right:9px;top:13px;width:19px;height:19px}.serv-fim .serv-seta{right:9px;top:13px;width:19px;height:19px}}
 .serv-hero{background:var(--tinta);color:#fff;min-height:100svh;display:flex;align-items:center;padding-block:120px 72px;overflow:hidden} /* tela cheia: a peça do canto entra encaixada */
 .serv-hero-in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px clamp(40px,6vw,96px);align-items:center}
 .serv-rot{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a6a6a6;margin-bottom:18px}
@@ -517,7 +529,6 @@ section#clientes{scroll-margin-top:-1px}
 .serv-outros a{display:inline-block;padding:10px 18px;border:1px solid var(--tinta);border-radius:99px;font-weight:700;font-size:15px;transition:background-color .15s,color .15s}
 .serv-outros a:hover{background:var(--tinta);color:#fff}
 @media (max-width:860px){
-  .serv-mais{margin-left:0}
   .serv-hero-in,.serv-inclui{grid-template-columns:minmax(0,1fr)}
   .serv-passos{grid-template-columns:1fr 1fr}
   .serv-inclui ul{grid-template-columns:1fr}

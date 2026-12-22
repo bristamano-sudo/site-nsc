@@ -29,7 +29,7 @@
   rolou();
 
   // link do submenu de serviços abre o serviço certo
-  function abreServico() { var d = location.hash.indexOf('#s-') === 0 && document.getElementById(location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView(); } }
+  function abreServico() { var d = location.hash.indexOf('#s-') === 0 && document.getElementById(location.hash.slice(1)); if (d) d.scrollIntoView(); }
   addEventListener('hashchange', abreServico);
   // ao atualizar a página fica tudo fechado, mesmo com o endereço de um serviço
   var nav = performance.getEntriesByType('navigation')[0];
@@ -345,6 +345,18 @@
       v.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('cheio'); olhoP.unobserve(x.target); } });
     }, { threshold: .35 });
     [].forEach.call(passos.children, function (li) { olhoP.observe(li); });
+  }
+
+  // serviços: os quadros entram em Z, um atrás do outro
+  var grade = document.querySelector('.servs');
+  if (grade && window.IntersectionObserver && !matchMedia('(prefers-reduced-motion:reduce)').matches && grade.getBoundingClientRect().top > innerHeight) {
+    grade.classList.add('espera');
+    var olhoS = new IntersectionObserver(function (v) {
+      if (!v[0].isIntersecting) return;
+      olhoS.disconnect(); grade.classList.add('cheio'); requestAnimationFrame(function () { grade.classList.remove('espera'); });
+      setTimeout(function () { grade.classList.remove('cheio'); }, 1800); // devolve as transições do mouse
+    }, { rootMargin: '0px 0px -18% 0px' });
+    olhoS.observe(grade);
   }
 
   // "Quem está por trás": a frase cinza anda pra esquerda quando a página desce e volta quando sobe

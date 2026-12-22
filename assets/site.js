@@ -187,48 +187,78 @@
     addEventListener('resize', solta); solta();
   }
 
-  // Motor de Aquisição: o palco gruda na tela e a rolagem encaixa as cinco peças, liga o motor e manda o carro embora.
+  // Motor de Aquisição: o palco gruda na tela e a rolagem passa os quadros da montagem do motor e do carro.
+  // Os quadros são gravados no PC (carro3d/render.py) e vêm num arquivo só: assets/carro-pc.bin ou carro-cel.bin.
   // Depois o carrinho segue pelas linhas entre as seções (.via). Tudo anda pra trás quando a página sobe.
-  var motor = document.querySelector('.motor');
+  // Sem script, com movimento reduzido ou economia de dados fica a versão parada: os textos e a foto do carro pronto.
+  var motor = document.querySelector('.motor'), endereco = document.currentScript ? document.currentScript.src : 'assets/site.js';
   if (motor && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    motor.classList.add('vivo'); document.body.classList.add('anda');
-    var palco = motor.querySelector('.motor-palco'), fixo = motor.querySelector('.motor-fixo'), svg = motor.querySelector('.carro');
-    svg.removeAttribute('viewBox'); // daqui pra frente 1 unidade = 1 px e quem enquadra é a câmera
-    var cena = svg.querySelector('.cena'), chao = svg.querySelector('.chao'), lista = motor.querySelector('.motor-pecas');
+    document.body.classList.add('anda');
+    var palco = motor.querySelector('.motor-palco'), fixo = motor.querySelector('.motor-fixo'), lista = motor.querySelector('.motor-pecas'), tela = motor.querySelector('.motor-tela');
     var paineis = [].slice.call(lista.children), nomes = [].slice.call(motor.querySelectorAll('.motor-nomes span'));
-    var rodas = [].slice.call(svg.querySelectorAll('.roda'));
-    var pecaDe = function (i) { return svg.querySelector('.mp[data-i="' + i + '"]'); };
-    // de onde cada peça vem: dx, dy, giro e o centro dela
-    var VEM = [[150, -150, 14, 650, 170], [0, -170, 0, 495, 270], [0, -210, -7, 495, 325], [70, -190, 40, 634, 306], [-130, -170, -50, 352, 302]];
-    var mps = VEM.map(function (_, i) { return pecaDe(i); }), mfs = VEM.map(function (_, i) { return svg.querySelector('.mf[data-i="' + i + '"]'); });
-    var PARTES = 7.4, W, H, TOPO, uPerto, uLonge, solo, sobe, q = null, alvo = 0, quadroM = 0, atualP = -1;
+    var PARTES = 8.6, W, H, q = null, alvo = 0, quadroM = 0, atualP = -1, lapis = tela.getContext('2d');
+    var vivo = !!(window.createImageBitmap && window.ReadableStream && window.fetch) && !(navigator.connection && navigator.connection.saveData);
+    var filme = null, blobs = [], prontas = {}, abrindo = {}, noAr = -1, formato = innerWidth > 860 ? 'pc' : 'cel', RAIO = 7;
     var entre = function (x, a, b) { return Math.max(0, Math.min(1, (x - a) / (b - a))); };
-    var suave = function (t) { return t * t * (3 - 2 * t); };
-    var encaixa = function (t) { t -= 1; return 1 + 2.1 * t * t * t + 1.1 * t * t; }; // passa um pouco do ponto e volta
+    // guarda abertos só os quadros perto de onde a pessoa está; os outros ficam comprimidos
+    var abre = function (i) {
+      if (abrindo[i] || prontas[i] || !blobs[i]) return;
+      abrindo[i] = true;
+      createImageBitmap(blobs[i]).then(function (im) { delete abrindo[i]; prontas[i] = im; pedeM(); }, function () { delete abrindo[i]; });
+    };
+    var pinta = function () {
+      if (!filme) return;
+      var i = Math.round((q - filme.q0) / (filme.q1 - filme.q0) * (filme.n - 1)); i = Math.max(0, Math.min(filme.n - 1, i));
+      var d, k, perto = -1; // o mais próximo que já abriu
+      for (d = 0; d < filme.n && perto < 0; d++) { if (prontas[i - d]) perto = i - d; else if (prontas[i + d]) perto = i + d; }
+      for (d = 0; d <= RAIO; d++) { abre(i + d); abre(i - d); }
+      if (!blobs[i]) for (d = 1; d < 17; d++) { if (blobs[i - d]) { abre(i - d); break; } if (blobs[i + d]) { abre(i + d); break; } }
+      for (k in prontas) if (Math.abs(k - i) > RAIO + 3 && +k !== perto) { prontas[k].close(); delete prontas[k]; }
+      if (perto < 0 || perto === noAr) return;
+      noAr = perto; lapis.drawImage(prontas[perto], 0, 0, tela.width, tela.height); motor.classList.add('pronto');
+    };
+    var desiste = function () { if (filme && Object.keys(blobs).length > 8) return; vivo = false; filme = null; motor.classList.remove('vivo', 'pronto'); };
+    var baixa = function () {
+      fetch(endereco.replace(/site\.js.*/, 'carro-' + formato + '.bin') + (endereco.split('?')[1] ? '?' + endereco.split('?')[1] : '')).then(function (r) {
+        if (!r.ok || !r.body) throw 0;
+        // lê conforme chega: o arquivo começa pelos quadros espaçados, então dá pra rolar bem antes do fim
+        var le = r.body.getReader(), junto = new Uint8Array(0), n = 0;
+        return (function mais() {
+          return le.read().then(function (x) {
+            if (x.value) { var novo = new Uint8Array(junto.length + x.value.length); novo.set(junto); novo.set(x.value, junto.length); junto = novo; }
+            if (!filme && junto.length > 4) {
+              var t = new DataView(junto.buffer, junto.byteOffset).getUint32(0, true);
+              if (junto.length >= 4 + t) { filme = JSON.parse(new TextDecoder().decode(junto.subarray(4, 4 + t))); junto = junto.slice(4 + t); tela.width = filme.w; tela.height = filme.h; medeM(); }
+            }
+            var ini = 0; while (filme && n < filme.n && junto.length - ini >= filme.tam[n]) { blobs[filme.ordem[n]] = new Blob([junto.slice(ini, ini + filme.tam[n])], { type: 'image/webp' }); ini += filme.tam[n]; n++; }
+            if (ini) { junto = junto.slice(ini); pedeM(); }
+            if (!x.done) return mais();
+          });
+        })();
+      }).catch(desiste);
+    };
+    if (vivo) {
+      motor.classList.add('vivo');
+      // só baixa quando a pessoa começa a rolar (ou depois de 3 s parada), pra não disputar com a abertura da página
+      var comeca = function () { if (!comeca.foi) { comeca.foi = true; ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { removeEventListener(e, comeca); }); baixa(); } };
+      ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { addEventListener(e, comeca, { passive: true }); });
+      if (scrollY > 40) comeca(); else addEventListener('load', function () { setTimeout(comeca, 3000); });
+    }
     var medeM = function () {
-      W = fixo.clientWidth; H = fixo.clientHeight; TOPO = lista.getBoundingClientRect().bottom - fixo.getBoundingClientRect().top;
-      solo = H - Math.max(26, H * .07);
-      uPerto = Math.max(.5, Math.min(1.55, (solo - TOPO - 22) / 330, W / 404));
-      uLonge = Math.min(uPerto, W * .88 / 1370);
-      sobe = W > 860 ? 0 : (solo - TOPO) * .3; // no celular o carro inteiro é pequeno: a estrada sobe junto quando a câmera afasta
+      W = fixo.clientWidth; H = fixo.clientHeight; if (!filme) return;
+      var topo = lista.getBoundingClientRect().bottom - fixo.getBoundingClientRect().top; fixo.style.setProperty('--topo', topo.toFixed(0) + 'px');
+      var p = filme.w / filme.h, alto = formato === 'pc' ? Math.min(H, W * 1.3 / p) : Math.min(H - topo + 34, W * 1.22 / p), largo = alto * p;
+      // computador: encostado na direita. Celular: embaixo do texto, no meio
+      if (formato === 'pc' && largo < W * .8) { largo = W * .8; alto = largo / p; }
+      if (formato === 'cel' && largo < W && W < 600) { largo = W; alto = W / p; }
+      tela.style.width = largo.toFixed(1) + 'px'; tela.style.height = alto.toFixed(1) + 'px';
+      tela.classList.toggle('solta', formato === 'cel' && largo < W - 1); // tablet: some nas laterais
+      tela.style.left = (formato === 'pc' ? W - largo : (W - largo) / 2).toFixed(1) + 'px';
+      tela.style.top = (formato === 'pc' ? (H - alto) * .5 : topo - 34 + Math.max(0, H - topo + 34 - alto) * .5).toFixed(1) + 'px';
     };
     var desenha = function () {
-      // chega inteiro, a câmera vai no motor e, com ele montado, abre de novo
-      var longe = suave(Math.max(entre(q, .22, -.25), entre(q, 5, 5.7))), chaoY = solo - sobe * longe, u = uPerto + (uLonge - uPerto) * longe;
-      var meio = W > 860 ? 560 : 508, x0 = W * .5 - meio * uPerto, x1 = (W - 1370 * uLonge) / 2;
-      var sai = Math.pow(entre(q, 6, PARTES), 1.8) * (x1 + 1450 * uLonge + (W - x1)), x = x0 + (x1 - x0) * longe + sai;
-      cena.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + (chaoY - 430 * u).toFixed(1) + ') scale(' + u.toFixed(4) + ')');
-      chao.setAttribute('transform', 'translate(0,' + (chaoY - 430).toFixed(1) + ')');
-      rodas.forEach(function (r) { r.setAttribute('transform', 'rotate(' + (sai / uLonge / 82 * 57.3 % 360).toFixed(1) + ')'); });
-      VEM.forEach(function (v, i) {
-        var t = entre(q, i + (i ? .16 : .28), i + (i ? .64 : .74)), k = 1 - encaixa(t);
-        mps[i].style.opacity = entre(t, 0, .25);
-        mps[i].setAttribute('transform', t === 1 ? '' : 'translate(' + (v[0] * k).toFixed(1) + ',' + (v[1] * k).toFixed(1) + ') rotate(' + (v[2] * k).toFixed(1) + ',' + v[3] + ',' + v[4] + ')');
-        mfs[i].classList.toggle('cheia', t === 1); nomes[i].classList.toggle('posta', t > .6);
-        if (i === 0) mps[0].classList.toggle('tem-ar', t === 1);
-        if (i === 3) mps[3].style.setProperty('--m', entre(q, 3.5, 3.95).toFixed(3));
-      });
-      motor.classList.toggle('ligado', q > 5.1 && q < PARTES - .01);
+      pinta();
+      nomes.forEach(function (n, i) { n.classList.toggle('posta', q > i + .7); });
       var qual = Math.max(0, Math.min(5, Math.floor(q)));
       if (qual !== atualP) { atualP = qual; paineis.forEach(function (li, i) { li.classList.toggle('on', i === qual); li.classList.toggle('foi', i < qual); }); }
     };
@@ -238,9 +268,9 @@
     var andaM = function () {
       quadroM = 0; var mais = false, r = palco.getBoundingClientRect();
       alvo = r.top > 0 ? -Math.min(1, r.top / H) : Math.min(1, -r.top / (r.height - H * .5)) * PARTES; // negativo: ainda chegando na tela. O fim da saída já é com o palco solto, subindo
-      if (r.top < innerHeight && r.bottom > 0 || q === null) {
-        var d = alvo - q; q = q === null || Math.abs(d) < .002 ? alvo : q + d * .18; if (q !== alvo) mais = true; desenha();
-      } else { q = alvo; motor.classList.remove('ligado'); }
+      if (vivo && (r.top < innerHeight * 1.5 && r.bottom > 0 || q === null)) {
+        q = q === null || Math.abs(alvo - q) < .002 ? alvo : q + (alvo - q) * .16; if (q !== alvo) mais = true; desenha();
+      } else q = alvo;
       vias.forEach(function (v) {
         var b = v.el.getBoundingClientRect().bottom / innerHeight;
         if (b < -.2 || b > 1.3) { v.t = -1; return; }

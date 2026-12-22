@@ -132,8 +132,8 @@
   }
 
   // lente de vidro que segue o mouse por cima da logo: a grande da capa e a em pé do blog (só com mouse, não aparece no toque)
-  var lupa = function (logo, palco, raioDe) {
-    var lente = document.createElement('div'), copia = logo.cloneNode(true), vidro = document.createElement('div');
+  var lupa = function (logo, palco, raioDe, outra) { // outra: o que aparece dentro da lente, quando não é a própria logo
+    var lente = document.createElement('div'), copia = (outra || logo).cloneNode(true), vidro = document.createElement('div');
     var ZOOM = 1.12, FOLGA = 24, mouse = null, dentro = false, quadro = 0, x = 0, y = 0, r = 0;
     lente.className = 'lente'; lente.setAttribute('aria-hidden', 'true'); vidro.className = 'vidro';
     copia.removeAttribute('class'); vidro.appendChild(copia);
@@ -169,7 +169,7 @@
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     var capa = document.querySelector('.hero-marca'), coluna = document.querySelector('.blog-marca');
     if (capa) lupa(capa, capa.closest('.hero'), function (l) { return Math.max(70, Math.min(190, l.height * .48)); });
-    if (coluna && coluna.getBoundingClientRect().width) lupa(coluna, coluna.closest('.blog-grade'), function (l) { return Math.max(46, l.width * .62); });
+    if (coluna && coluna.getBoundingClientRect().width) lupa(coluna, coluna.closest('.blog-grade'), function (l) { return Math.max(46, l.width * .62); }, coluna.querySelector('.blog-nm')); // o carro fura e a NM aparece dentro
   }
 
   // a logo em pedaços: a peça solta no fim de cada parte se afasta conforme a página rola (--p de 0 a 1)

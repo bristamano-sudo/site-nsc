@@ -219,7 +219,9 @@ summary::-webkit-details-marker{display:none}
 /* telas médias: abas e busca apertam um pouco pra busca não descer de linha */
 @media (min-width:1100px) and (max-width:1365px){.temas a{padding:8px 10px}.busca input{width:170px}}
 .blog-grade{display:grid;grid-template-columns:104px minmax(0,1fr) 330px;gap:clamp(24px,2.6vw,40px);padding-top:32px}
-.blog-marca{fill:#fff;width:100%;position:sticky;top:112px}
+.blog-marca{width:100%;position:sticky;top:112px;align-self:start} /* carro visto de cima; a lente de vidro (site.js) fura o carro e mostra a .blog-nm dentro */
+.blog-marca img{display:block;width:100%;height:auto}
+.blog-nm{display:none}
 .blog-centro .dupla{margin-top:44px;padding-top:32px;border-top:1px solid var(--linha)}
 .notas{border-left:1px dashed #5e5e5e;padding-left:clamp(20px,2vw,32px)}
 .notas h2{font-size:21px;font-weight:800;margin-bottom:4px}
@@ -386,7 +388,7 @@ section#clientes{scroll-margin-top:-1px}
 @media (prefers-reduced-motion:reduce){.trilhos{overflow:auto}.trilho ul[aria-hidden]{display:none}}
 /* cortina: passagem do site pro blog. Cobre a tela no site (.cobre) e sai do outro lado já no blog (.chega) */
 /* seta da logo da capa: não aparece na logo, só dentro da lente de vidro, onde o mouse está */
-.hero-marca .ponta,.blog-marca .ponta{visibility:hidden}
+.hero-marca .ponta,.blog-nm .ponta{visibility:hidden}
 /* lente de vidro que segue o mouse na logo da capa: a logo cheia some dentro do círculo e aparece a de contorno (site.js) */
 .lupa{cursor:none}
 .blog-grade{position:relative}

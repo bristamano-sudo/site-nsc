@@ -187,6 +187,81 @@
     addEventListener('resize', solta); solta();
   }
 
+  // Motor de Aquisição: o palco gruda na tela e a rolagem encaixa as cinco peças, liga o motor e manda o carro embora.
+  // Depois o carrinho segue pelas linhas entre as seções (.via). Tudo anda pra trás quando a página sobe.
+  var motor = document.querySelector('.motor');
+  if (motor && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    motor.classList.add('vivo'); document.body.classList.add('anda');
+    var palco = motor.querySelector('.motor-palco'), fixo = motor.querySelector('.motor-fixo'), svg = motor.querySelector('.carro');
+    svg.removeAttribute('viewBox'); // daqui pra frente 1 unidade = 1 px e quem enquadra é a câmera
+    var cena = svg.querySelector('.cena'), chao = svg.querySelector('.chao'), lista = motor.querySelector('.motor-pecas');
+    var paineis = [].slice.call(lista.children), nomes = [].slice.call(motor.querySelectorAll('.motor-nomes span'));
+    var rodas = [].slice.call(svg.querySelectorAll('.roda'));
+    var pecaDe = function (i) { return svg.querySelector('.mp[data-i="' + i + '"]'); };
+    // de onde cada peça vem: dx, dy, giro e o centro dela
+    var VEM = [[150, -150, 14, 650, 170], [0, -170, 0, 495, 270], [0, -210, -7, 495, 325], [70, -190, 40, 634, 306], [-130, -170, -50, 352, 302]];
+    var mps = VEM.map(function (_, i) { return pecaDe(i); }), mfs = VEM.map(function (_, i) { return svg.querySelector('.mf[data-i="' + i + '"]'); });
+    var PARTES = 7.4, W, H, TOPO, uPerto, uLonge, solo, sobe, q = null, alvo = 0, quadroM = 0, atualP = -1;
+    var entre = function (x, a, b) { return Math.max(0, Math.min(1, (x - a) / (b - a))); };
+    var suave = function (t) { return t * t * (3 - 2 * t); };
+    var encaixa = function (t) { t -= 1; return 1 + 2.1 * t * t * t + 1.1 * t * t; }; // passa um pouco do ponto e volta
+    var medeM = function () {
+      W = fixo.clientWidth; H = fixo.clientHeight; TOPO = lista.getBoundingClientRect().bottom - fixo.getBoundingClientRect().top;
+      solo = H - Math.max(26, H * .07);
+      uPerto = Math.max(.5, Math.min(1.55, (solo - TOPO - 22) / 330, W / 404));
+      uLonge = Math.min(uPerto, W * .88 / 1370);
+      sobe = W > 860 ? 0 : (solo - TOPO) * .3; // no celular o carro inteiro é pequeno: a estrada sobe junto quando a câmera afasta
+    };
+    var desenha = function () {
+      // chega inteiro, a câmera vai no motor e, com ele montado, abre de novo
+      var longe = suave(Math.max(entre(q, .22, -.25), entre(q, 5, 5.7))), chaoY = solo - sobe * longe, u = uPerto + (uLonge - uPerto) * longe;
+      var meio = W > 860 ? 560 : 508, x0 = W * .5 - meio * uPerto, x1 = (W - 1370 * uLonge) / 2;
+      var sai = Math.pow(entre(q, 6, PARTES), 1.8) * (x1 + 1450 * uLonge + (W - x1)), x = x0 + (x1 - x0) * longe + sai;
+      cena.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + (chaoY - 430 * u).toFixed(1) + ') scale(' + u.toFixed(4) + ')');
+      chao.setAttribute('transform', 'translate(0,' + (chaoY - 430).toFixed(1) + ')');
+      rodas.forEach(function (r) { r.setAttribute('transform', 'rotate(' + (sai / uLonge / 82 * 57.3 % 360).toFixed(1) + ')'); });
+      VEM.forEach(function (v, i) {
+        var t = entre(q, i + (i ? .16 : .28), i + (i ? .64 : .74)), k = 1 - encaixa(t);
+        mps[i].style.opacity = entre(t, 0, .25);
+        mps[i].setAttribute('transform', t === 1 ? '' : 'translate(' + (v[0] * k).toFixed(1) + ',' + (v[1] * k).toFixed(1) + ') rotate(' + (v[2] * k).toFixed(1) + ',' + v[3] + ',' + v[4] + ')');
+        mfs[i].classList.toggle('cheia', t === 1); nomes[i].classList.toggle('posta', t > .6);
+        if (i === 0) mps[0].classList.toggle('tem-ar', t === 1);
+        if (i === 3) mps[3].style.setProperty('--m', entre(q, 3.5, 3.95).toFixed(3));
+      });
+      motor.classList.toggle('ligado', q > 5.1 && q < PARTES - .01);
+      var qual = Math.max(0, Math.min(5, Math.floor(q)));
+      if (qual !== atualP) { atualP = qual; paineis.forEach(function (li, i) { li.classList.toggle('on', i === qual); li.classList.toggle('foi', i < qual); }); }
+    };
+    var vias = [].slice.call(document.querySelectorAll('.via')).map(function (v) {
+      return { el: v, caixa: v.firstElementChild, carro: v.querySelector('.carrinho'), rodas: [].slice.call(v.querySelectorAll('.roda')), volta: v.dataset.sentido === 'esq', para: v.classList.contains('para'), t: -1 };
+    });
+    var andaM = function () {
+      quadroM = 0; var mais = false, r = palco.getBoundingClientRect();
+      alvo = r.top > 0 ? -Math.min(1, r.top / H) : Math.min(1, -r.top / (r.height - H * .5)) * PARTES; // negativo: ainda chegando na tela. O fim da saída já é com o palco solto, subindo
+      if (r.top < innerHeight && r.bottom > 0 || q === null) {
+        var d = alvo - q; q = q === null || Math.abs(d) < .002 ? alvo : q + d * .18; if (q !== alvo) mais = true; desenha();
+      } else { q = alvo; motor.classList.remove('ligado'); }
+      vias.forEach(function (v) {
+        var b = v.el.getBoundingClientRect().bottom / innerHeight;
+        if (b < -.2 || b > 1.3) { v.t = -1; return; }
+        // entra quando a linha aparece embaixo e já saiu quando ela chega perto do topo; a última para no meio do caminho
+        var a = v.para ? 1 - Math.pow(1 - entre(b, .97, .5), 2) : entre(b, .97, .16);
+        v.t = v.t < 0 || Math.abs(a - v.t) < .0008 ? a : v.t + (a - v.t) * .16; if (v.t !== a) mais = true;
+        var L = v.caixa.clientWidth, c = v.carro.clientWidth, x = v.para ? -c + v.t * (L * .4) : -c + v.t * (L + c);
+        if (v.volta) x = L - c - x;
+        v.carro.style.transform = 'translateX(' + x.toFixed(1) + 'px)' + (v.volta ? ' scaleX(-1)' : '');
+        var g = (v.volta ? L - x : x) / (c / 1342 * 82) * 57.3 % 360;
+        v.rodas.forEach(function (o) { o.setAttribute('transform', 'rotate(' + g.toFixed(1) + ')'); });
+      });
+      if (mais) pedeM();
+    };
+    var pedeM = function () { if (!quadroM) quadroM = requestAnimationFrame(andaM); };
+    addEventListener('scroll', pedeM, { passive: true });
+    addEventListener('resize', function () { medeM(); q = null; pedeM(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medeM(); q = null; pedeM(); });
+    medeM(); andaM();
+  }
+
   // números da metodologia: enchem de preto na diagonal quando aparecem
   var passos = document.querySelector('.passos');
   if (passos && window.IntersectionObserver && !matchMedia('(prefers-reduced-motion:reduce)').matches) {

@@ -806,3 +806,74 @@ section#clientes{scroll-margin-top:-1px}
   .mk-b{grid-template-columns:96px 1fr;font-size:12.5px}.mk-cam span{width:46px;height:46px;font-size:18px}.mk-cam b{font-size:12px}
 }
 .lp-cinza{background:#e9e9e9;height:120px}
+
+/* dobra do Motor de Aquisição. Sem script ou com movimento reduzido fica parada, com as seis explicações e o carro montado.
+   Com .vivo (site.js) o palco gruda na tela, uma explicação aparece por vez e a peça dela encaixa no carro. */
+.motor{--aro:#fff;padding-top:var(--vao)}
+.motor-cab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,6vw,96px);align-items:end}
+.motor-cab p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:46ch;text-wrap:pretty}
+.motor-fixo{padding-top:clamp(40px,5vw,72px)}
+.motor-nomes{display:none}
+.motor-pecas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px;margin-bottom:40px}
+.motor-pecas h3{font-size:clamp(30px,3vw,44px);font-weight:900;font-stretch:62%;line-height:1}
+.motor-pecas b{display:block;margin:8px 0 10px;font-size:16px;font-weight:600;color:var(--fraco)}
+.motor-pecas p{font-size:18px;line-height:1.45;text-wrap:pretty}
+.carro{width:100%;height:auto}
+.carro .chao{stroke:var(--tinta);stroke-width:3;vector-effect:non-scaling-stroke}
+.mf{stroke:#8a8a8a;stroke-width:2.5;stroke-dasharray:7 6}
+.fumaca{fill:#dcdcdc}.ar{stroke:#a8a8a8;stroke-width:5;stroke-dasharray:26 16}.faisca{stroke:#fff;stroke-width:3}.fluxo{stroke-dasharray:10 12}
+.nivel{stroke-dasharray:78 100}.agulha{transform-origin:634px 308px;transform:rotate(48deg)}
+
+.motor.vivo .motor-palco{height:calc(100svh + 290vh)}
+.motor.vivo .motor-fixo{position:sticky;top:0;height:100svh;overflow:hidden;padding-top:clamp(92px,13svh,132px)}
+.motor.vivo .carro{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none}
+.motor.vivo .motor-fixo>.larg{position:relative;z-index:1}
+.motor.vivo .motor-nomes{display:flex;flex-wrap:wrap;gap:4px clamp(12px,2vw,28px);font-size:clamp(13px,1.2vw,16px);font-weight:600;color:#767676}
+.motor-nomes span{padding-bottom:5px;border-bottom:3px solid #dcdcdc;transition:color .3s,border-color .3s}
+.motor-nomes .posta{color:var(--tinta);border-color:var(--tinta)}
+.motor.vivo .motor-pecas{display:grid;grid-template-columns:minmax(0,1fr);margin:clamp(16px,2.4svh,28px) 0 0}
+.motor.vivo .motor-pecas li{grid-area:1/1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px clamp(32px,6vw,96px);align-items:start;align-content:start;opacity:0;transform:translateY(18px);transition:opacity .22s,transform .35s cubic-bezier(.16,1,.3,1)}
+.motor.vivo .motor-pecas li.on{opacity:1;transform:none;transition-delay:.12s}
+.motor.vivo .motor-pecas li.foi{transform:translateY(-18px)}
+.motor.vivo .motor-pecas h3{font-size:clamp(46px,6.2vw,88px);line-height:.94}
+.motor.vivo .motor-pecas b{margin:10px 0 0;font-size:clamp(16px,1.4vw,20px)}
+.motor.vivo .motor-pecas p{font-size:clamp(18px,1.7vw,24px);max-width:40ch}
+.motor.vivo .mf{transition:opacity .2s}.motor.vivo .mf.cheia{opacity:0}
+.motor.vivo :is(.fumaca,.ar,.faisca,.fluxo){opacity:0;transition:opacity .3s}
+.motor.vivo .nivel{stroke-dasharray:calc(var(--m,0)*78) 100}
+.motor.vivo .agulha{transform:rotate(calc(-120deg + var(--m,0)*168deg))}
+.motor.vivo .tem-ar .ar,.motor.vivo.ligado :is(.fumaca,.ar,.faisca,.fluxo){opacity:1}
+.motor.vivo :is(.tem-ar .ar,.ligado .ar){animation:corre .5s linear infinite}
+.motor.vivo.ligado .ar{animation:corre .3s linear infinite}
+.motor.vivo.ligado .fluxo{animation:corre2 .4s linear infinite}
+.motor.vivo.ligado .faisca{animation:pisca .22s steps(2) infinite}
+.motor.vivo.ligado .pistao{animation:pistao .26s calc(var(--n)*-.13s) ease-in-out infinite alternate}
+.motor.vivo.ligado .helice{animation:gira .5s linear infinite}
+.motor.vivo.ligado .lataria{animation:treme-motor .11s linear infinite alternate}
+.motor.vivo.ligado .fumaca circle{animation:fumaca .9s ease-out infinite}
+.motor.vivo.ligado .fumaca circle:nth-child(2){animation-delay:.3s}.motor.vivo.ligado .fumaca circle:nth-child(3){animation-delay:.6s}
+@keyframes corre{to{stroke-dashoffset:-42}}
+@keyframes corre2{to{stroke-dashoffset:-22}}
+@keyframes pisca{to{opacity:0}}
+@keyframes pistao{from{transform:translateY(-14px)}to{transform:translateY(8px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes treme-motor{to{transform:translateY(2.5px)}}
+@keyframes fumaca{from{transform:none;opacity:1}to{transform:translate(-46px,-16px);opacity:0}}
+
+/* as linhas entre as seções viram estrada pro carrinho */
+.via{--aro:#fff;--cw:clamp(104px,11vw,168px);position:relative;z-index:1;height:0;pointer-events:none;color:var(--tinta);display:none}
+.anda .via{display:block}
+.via>div{position:absolute;left:0;right:0;bottom:0;height:calc(var(--cw)*.3);overflow:hidden}
+.via.na-linha{margin-inline:calc(50% - 50vw)}
+.via.na-linha>div{bottom:calc(-1*clamp(40px,5vw,72px) - 3px);box-shadow:inset 0 -3px var(--tinta)} /* a linha da metodologia vai de ponta a ponta e o carro anda em cima dela */
+.via.na-linha .carrinho{bottom:2px}
+.carrinho{position:absolute;left:0;bottom:-1px;width:var(--cw);max-width:none;will-change:transform}
+#processo{overflow-x:clip}
+@media (max-width:860px){
+  .motor-cab,.motor.vivo .motor-pecas li{grid-template-columns:minmax(0,1fr)}
+  .motor-pecas{grid-template-columns:minmax(0,1fr)}
+  .motor.vivo .motor-palco{height:calc(100svh + 260vh)}
+  .motor.vivo .motor-fixo{padding-top:84px}
+}
+@media (max-width:420px){.motor.vivo .motor-nomes{font-size:12.5px;gap:4px 9px}}
+@media print{.motor.vivo .motor-palco,.motor.vivo .motor-fixo{height:auto;position:static}.motor.vivo .motor-pecas li{grid-area:auto;opacity:1}}

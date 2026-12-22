@@ -814,8 +814,7 @@ section#clientes{scroll-margin-top:-1px}
 .motor-nomes,.motor-tela{display:none}
 .motor-pecas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
 .motor-pecas h3{font-size:clamp(30px,3vw,44px);font-weight:900;font-stretch:62%;line-height:1}
-.motor-pecas b{display:block;margin:8px 0 10px;font-size:16px;font-weight:600;color:#b4b4b4}
-.motor-pecas p{font-size:18px;line-height:1.45;text-wrap:pretty}
+.motor-pecas p{margin-top:12px;font-size:18px;line-height:1.45;text-wrap:pretty}
 .motor-foto{display:block;width:100%;max-width:1400px;height:auto;margin:0 auto}
 
 .motor.vivo .motor-foto{display:none}
@@ -837,8 +836,7 @@ section#clientes{scroll-margin-top:-1px}
 .motor.vivo .motor-pecas li.on{opacity:1;transform:none;transition-delay:.12s}
 .motor.vivo .motor-pecas li.foi{transform:translateY(-18px)}
 .motor.vivo .motor-pecas h3{font-size:clamp(46px,6.2vw,92px);line-height:.94}
-.motor.vivo .motor-pecas b{margin:12px 0 clamp(14px,2.4svh,24px);font-size:clamp(16px,1.4vw,20px)}
-.motor.vivo .motor-pecas p{font-size:clamp(18px,1.6vw,23px);max-width:32ch}
+.motor.vivo .motor-pecas p{margin-top:clamp(18px,3.4svh,32px);font-size:clamp(18px,1.6vw,23px);max-width:32ch}
 
 /* as linhas entre as seções viram estrada pro carrinho */
 .via{--aro:#fff;--cw:clamp(104px,11vw,168px);position:relative;z-index:1;height:0;pointer-events:none;color:var(--tinta);display:none}
@@ -856,8 +854,7 @@ section#clientes{scroll-margin-top:-1px}
   .motor.vivo .motor-fixo::before{inset:0 0 auto;width:auto;-webkit-mask:none;mask:none;height:calc(var(--topo,46svh) + 56px);background:linear-gradient(#0a0a0a calc(100% - 72px),transparent);pointer-events:none}
   .motor.vivo .motor-nomes,.motor.vivo .motor-pecas{max-width:none}
   .motor.vivo .motor-pecas{margin-top:18px}
-  .motor.vivo .motor-pecas b{margin:8px 0}
-  .motor.vivo .motor-pecas p{max-width:40ch}
+  .motor.vivo .motor-pecas p{margin-top:14px;max-width:40ch}
 }
 @media (max-width:420px){.motor.vivo .motor-nomes{font-size:12.5px;gap:4px 9px}}
 @media print{.motor.vivo .motor-palco,.motor.vivo .motor-fixo{height:auto;position:static}.motor.vivo .motor-pecas li{grid-area:auto;opacity:1}}

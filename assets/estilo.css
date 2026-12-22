@@ -685,6 +685,21 @@ section#clientes{scroll-margin-top:-1px}
 .cr-var small{display:block;margin-top:12px;font-size:13px;font-weight:700;color:#d8d8d8}
 .cr-selo{position:absolute;left:0;right:0;bottom:56px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a6a6a6}
 
+/* social media: perfil genérico que se enche de posts */
+.sm{position:absolute;inset:44px 0 0;display:flex;flex-direction:column}
+.sm-topo{height:40px;display:flex;align-items:center;padding:0 14px;font-size:16px}
+.sm-cab{display:flex;align-items:center;gap:14px;padding:6px 14px 12px}
+.sm-av{flex:none;width:62px;height:62px;border-radius:50%;background:#0a0a0a;box-shadow:inset 0 0 0 3px #fff,0 0 0 2px #0a0a0a}
+.sm-cab p{display:grid;gap:7px;flex:1;font-size:14px}.sm-cab p i{height:8px;border-radius:4px;background:#e2e2e2}.sm-cab p i+i{width:62%}
+.sm-bot{margin:0 14px 12px;padding:8px;border-radius:9px;background:#ececec;text-align:center;font-size:13px;font-weight:700}
+.sm-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.sm-p{aspect-ratio:4/5;background:#f3f3f3;overflow:hidden}
+.sm-p b{display:flex;align-items:flex-end;height:100%;padding:9px;font-size:17px;font-weight:900;font-stretch:62%;line-height:.98;transform:scale(.9)}
+.anim-social .sm-p b.on{transform:none}
+.sm-p:nth-child(3n+2) b{transition-delay:.12s}.sm-p:nth-child(3n) b{transition-delay:.24s}
+.sm-c0 b{background:#0a0a0a;color:#fff}.sm-c1 b{background:#d9d9d9;color:#0a0a0a}.sm-c2 b{background:#6b6b6b;color:#fff}
+.sm-msg p{margin-top:6px;font-size:14px;line-height:1.35}
+
 /* CRM: quadro com colunas e contatos andando */
 .crm{position:relative;height:330px;padding:14px;border-radius:16px;background:#fff;box-shadow:0 30px 80px rgb(0 0 0/.45)}
 .crm-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:100%}

@@ -196,7 +196,7 @@
   if (motor && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     document.body.classList.add('anda');
     var palco = motor.querySelector('.motor-palco'), fixo = motor.querySelector('.motor-fixo'), lista = motor.querySelector('.motor-pecas'), tela = motor.querySelector('.motor-tela');
-    var paineis = [].slice.call(lista.children), nomes = [].slice.call(motor.querySelectorAll('.motor-nomes span'));
+    var paineis = [].slice.call(lista.children);
     var PARTES = 8.6, W, H, q = null, alvo = 0, quadroM = 0, atualP = -1, lapis = tela.getContext('2d');
     var vivo = !!(window.createImageBitmap && window.ReadableStream && window.fetch) && !(navigator.connection && navigator.connection.saveData);
     var filme = null, blobs = [], prontas = {}, abrindo = {}, noAr = -1, formato = innerWidth > 860 ? 'pc' : 'cel';
@@ -300,7 +300,6 @@
     };
     var desenha = function () {
       pinta();
-      nomes.forEach(function (n, i) { n.classList.toggle('posta', q > i + .7); });
       var qual = Math.max(0, Math.min(5, Math.floor(q)));
       if (qual !== atualP) { atualP = qual; paineis.forEach(function (li, i) { li.classList.toggle('on', i === qual); li.classList.toggle('foi', i < qual); }); }
     };

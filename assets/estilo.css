@@ -460,7 +460,6 @@ section#clientes{scroll-margin-top:-1px}
 .corte.vale{--s:clamp(112px,34vw,560px);--p:.15;--d:calc(var(--s)*-.2*clamp(0,1 - var(--p)/var(--fim,.88),1))} /* ao contrário das outras: chega solta e encaixa no preto */
 .corte.vale i,.corte.vale b{right:6vw;bottom:auto;top:-1px;height:calc(var(--s)/2);clip-path:polygon(0 0,100% 0,50% 100%)}
 .corte.vale b{top:0;transform:translateY(var(--d)) scale(1.012);transform-origin:50% 0} /* um fio maior, pra não sobrar linha branca quando encaixa */
-.corte.fim{--d:calc(var(--s)*.28*clamp(0,var(--p)/.8,1))}
 
 /* foto do Nathan: o canto cortado vira peça solta */
 .quem figure::after{content:"";position:absolute;right:0;bottom:0;width:22%;height:20%;background:url(img/nathan-schwab.webp) 100% 100%/437.06% 480.77% no-repeat #5a5a5a;clip-path:polygon(100% 0,100% 100%,0 100%);transform:translateY(calc(62%*clamp(0,var(--p,.5)/.8,1))) scale(1.04);transform-origin:100% 100%} /* entra encaixada e já vai se soltando, igual à da seção de empresas */

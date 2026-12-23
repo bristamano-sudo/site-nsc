@@ -912,3 +912,10 @@ section#clientes{scroll-margin-top:-1px}
 .gm-bots span:not(.toque){position:relative;padding:10px 4px;border:1px solid #0a0a0a;text-align:center;font-size:13.5px;font-weight:700;transition:background-color .2s,color .2s}
 .anim-gmn.p7 .gm-bots>span:nth-child(2){background:#0a0a0a;color:#fff}
 @media (max-width:520px){.gm-corpo{grid-template-columns:minmax(0,1fr) 104px;gap:14px;padding:0 14px}.gm-cab{padding:12px 14px 8px}.gm-cab p b{font-size:18px}.gm-selo{font-size:11px}.gm-selo i,.gm-selo em{padding:6px 7px}.gm-bots{padding:12px 14px 0}.gm-topo{height:120px}.gm-corpo li span{font-size:13px}}
+
+/* Página do autor e nome do autor com link */
+.assina span a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.texto>.chamada a:not(.botao){color:#fff;text-decoration:underline}
+.autor-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:start;padding-top:clamp(28px,4vw,56px);padding-bottom:var(--vao)}
+.autor-in img{width:100%;height:auto}
+@media(max-width:800px){.autor-in{grid-template-columns:minmax(0,1fr)}}

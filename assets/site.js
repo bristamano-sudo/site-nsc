@@ -413,16 +413,20 @@
 
   // títulos das soluções e do blog na home: uma palavra troca a cada 2,6 s, só com a seção na tela
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('.roda-p').forEach(function (roda) {
-    var pals = roda.dataset.palavras.split('|'), pal = roda.firstElementChild, ip = 0, vendo = false;
-    new IntersectionObserver(function (v) { vendo = v[0].isIntersecting; }).observe(roda);
-    setInterval(function () {
-      if (!vendo || document.hidden) return;
+    var pals = roda.dataset.palavras.split('|'), pal = roda.firstElementChild, ip = 0, relogio;
+    // a contagem só começa quando o título entra na tela, pra primeira frase ficar o tempo inteiro
+    new IntersectionObserver(function (v) {
+      clearInterval(relogio);
+      if (v[v.length - 1].isIntersecting) relogio = setInterval(troca, 2600);
+    }, { rootMargin: '0px 0px -12% 0px' }).observe(roda);
+    function troca() {
+      if (document.hidden) return;
       pal.classList.add('sai');
       setTimeout(function () {
         ip = (ip + 1) % pals.length; pal.textContent = pals[ip];
         pal.classList.remove('sai'); pal.classList.add('entra'); void pal.offsetWidth; pal.classList.remove('entra');
       }, 560);
-    }, 2600);
+    }
   });
 
   document.querySelectorAll('.copiar').forEach(function (b) {

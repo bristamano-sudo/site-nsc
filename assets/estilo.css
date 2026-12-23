@@ -185,6 +185,7 @@ summary::-webkit-details-marker{display:none}
 .roda-p>span{display:block;white-space:nowrap;transition:transform .55s cubic-bezier(.7,0,.3,1),opacity .55s}
 .roda-p>span.sai{transform:translateY(-105%);opacity:0}
 .roda-p>span.entra{transform:translateY(105%);opacity:0;transition:none}
+#servicos .tit{max-width:none;font-size:min(clamp(44px,6.2vw,88px),11.6vw)}
 .home-blog .botao{margin-top:44px}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3.4vw,52px)}
 .foto{display:block;overflow:hidden}

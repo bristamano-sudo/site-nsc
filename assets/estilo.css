@@ -115,12 +115,13 @@ section#quem{scroll-margin-top:96px}
 .hero-in{width:100%;display:grid;grid-template-columns:1fr minmax(280px,380px);gap:32px 64px;align-items:end}
 .hero h1{font-size:clamp(54px,min(7.8vw,15vh),136px);line-height:.88;max-width:13ch}
 /* título da capa: troca de frase com falha (fatias deslocadas, sombra ciano e vermelha). Frases em textos/home.json, movimento em site.js */
-.gira{position:relative;display:flex;align-items:flex-end}
-.gira .frase{display:block;width:100%;white-space:pre-line}
+.gira{position:relative;display:flex;align-items:center} /* frase de uma linha só (Valuation) fica no meio do espaço das duas linhas */
+.gira .frase{display:block;width:100%;white-space:pre-line;word-spacing:.08em} /* na letra estreita o espaço da fonte some: Hunter vs. parecia uma palavra só */
 .gira .frase[lang=en]{line-height:.99;margin-bottom:-.055em} /* o g de Marketing não encosta na linha de baixo */
 .gira.falha>.frase{visibility:hidden}
-.gira .fatia{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none;will-change:transform}
+.gira .fatia{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;will-change:transform}
 .hero-lado p{font-size:19px;line-height:1.45;margin-bottom:22px}
+.tiktok{font-weight:800;font-size:1.12em;letter-spacing:.03em;white-space:nowrap;padding-left:2px;text-shadow:-2.2px -1.6px 0 #8c8c8c,2.2px 1.6px 0 #555} /* sombra dupla da logo do TikTok, em dois tons de cinza */
 .giro{display:block;width:fit-content;margin:6px 0 8px}
 .giro-nome{display:block;font-size:min(11.8vw,clamp(42px,3.3vw,47px));font-weight:900;font-stretch:62%;line-height:1.1;word-spacing:.06em;white-space:nowrap}
 .giro-nome svg{display:inline-block;width:.56em;height:.56em;margin:0 .01em;vertical-align:-.02em;fill:none;stroke:#fff;stroke-width:9;animation:giro-roda 8s linear infinite}

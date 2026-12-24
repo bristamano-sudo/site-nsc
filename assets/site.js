@@ -72,7 +72,7 @@
   if (gira && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     var frase = gira.querySelector('.frase'), capa = gira.closest('.hero');
     var titulo = frase.textContent, todas = gira.dataset.frases.split('|');
-    var saco = [], atual = titulo, naTela = true, relogio, altura, medidas = {}, largura = 0;
+    var saco = [], atual = titulo, naTela = true, relogio, altura, medidas = {}, largura = 0, janela = 0, comMouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
     var FATIAS = 9, QUADROS = 10, QUADRO = 40, PAUSA = 2800;
     var sorteia = function () {
       if (!saco.length) {
@@ -90,8 +90,8 @@
       poe(frase, volta);
     };
     var arruma = function () {
-      if (innerWidth === largura) return; // no celular a barra do navegador muda só a altura
-      largura = innerWidth; medidas = {}; gira.style.minHeight = ''; poe(frase, titulo);
+      if (innerWidth === largura && (!comMouse || innerHeight === janela)) return; // no celular a barra do navegador muda só a altura
+      largura = innerWidth; janela = innerHeight; medidas = {}; gira.style.minHeight = ''; poe(frase, titulo);
       gira.style.minHeight = frase.offsetHeight + 'px'; altura = capa.offsetHeight; mede(atual); poe(frase, atual);
     };
     var troca = function () {
@@ -108,7 +108,7 @@
       var passo = function () {
         if (q >= QUADROS) {
           atual = nova; poe(frase, nova); gira.classList.remove('falha');
-          fatias.forEach(function (x) { x[0].remove(); }); agenda(); return;
+          fatias.forEach(function (x) { x[0].remove(); }); arruma(); agenda(); return; // arruma: se a janela mudou no meio da falha
         }
         fatias.forEach(function (x, i) {
           var k = q - i * .55, viva = k >= 0 && k < 5; // a falha começa em cima e chega embaixo uns quadros depois
@@ -167,13 +167,13 @@
     addEventListener('scroll', function () { if (mouse) acorda(); }, { passive: true });
   };
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var capa = document.querySelector('.hero-marca'), coluna = document.querySelector('.blog-marca');
-    if (capa) {
+    var grande = document.querySelector('.hero-marca'), coluna = document.querySelector('.blog-marca');
+    if (grande) {
       // na capa quem aparece dentro da lente é o Fórmula 1 visto de cima, bico pra direita, do mesmo tamanho da logo e no lugar dela
       var carro = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), foto = document.createElementNS('http://www.w3.org/2000/svg', 'image');
-      carro.setAttribute('viewBox', capa.getAttribute('viewBox')); carro.appendChild(foto);
+      carro.setAttribute('viewBox', grande.getAttribute('viewBox')); carro.appendChild(foto);
       [['x', 20], ['y', 20], ['width', 954], ['height', 335], ['href', 'assets/img/carro-deitado.webp']].forEach(function (a) { foto.setAttribute(a[0], a[1]); });
-      lupa(capa, capa.closest('.hero'), function (l) { return Math.max(70, Math.min(190, l.height * .48)); }, carro);
+      lupa(grande, grande.closest('.hero'), function (l) { return Math.max(70, Math.min(190, l.height * .48)); }, carro);
     }
     if (coluna && coluna.getBoundingClientRect().width) lupa(coluna, coluna.closest('.blog-grade'), function (l) { return Math.max(46, l.width * .62); }, coluna.querySelector('.blog-nm')); // o carro fura e a NM aparece dentro
   }

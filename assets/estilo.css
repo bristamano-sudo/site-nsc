@@ -67,6 +67,8 @@ section#quem{scroll-margin-top:96px}
   .sub a{display:block;padding:10px 14px;border-radius:11px;font-size:15px;font-weight:600;line-height:1.3}
   .sub a:hover,.sub a:focus-visible{background:rgb(255 255 255/.14)}
 }
+/* tela baixa (notebook): os itens do menu Serviços se apertam pra caber todos */
+@media (min-width:1101px) and (max-height:760px){.sub a{padding:clamp(3px,calc((100vh - 400px)/36),10px) 14px;font-size:14px;line-height:1.25}}
 @media (max-width:1100px){
   .topo-in{grid-template-columns:1fr auto auto;gap:10px;height:76px}
   .abre-menu{display:grid}
@@ -493,16 +495,17 @@ section#clientes{scroll-margin-top:-1px}
 /* serviços da home: grade lida em Z (da esquerda pra direita, linha por linha). --i é a ordem de entrada */
 .servs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4vw,52px);border:solid var(--tinta);border-width:3px 0 0 1px}
 .servs li{display:grid;border:solid var(--tinta);border-width:0 1px 1px 0}
-.servs .serv-fim{grid-column:span 2}
+/* o último bloco ocupa o que sobra da linha: a conta (v4, v3, v2) vem do gerar.py, pelo número de serviços */
+.servs .serv-fim{grid-column:span var(--v4)}
 .serv{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:10px;min-height:176px;padding:20px 20px 22px;overflow:hidden;scroll-margin-top:112px;transition:color .2s}
 .serv::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tinta);clip-path:polygon(0 0,0 0,-120px 100%,0 100%);transition:clip-path .45s cubic-bezier(.16,1,.3,1)}
 .serv h3{padding-right:30px;font-size:clamp(25px,2.05vw,30px);font-weight:900;font-stretch:72%;line-height:1;letter-spacing:-.01em}
 .serv p{font-size:15.5px;line-height:1.4;color:var(--fraco);text-wrap:pretty;transition:color .2s}
 .serv-seta{position:absolute;right:16px;top:19px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .serv-fim .serv{justify-content:space-between;background:var(--tinta);color:#fff}
-.serv-fim h3{font-size:clamp(30px,3.6vw,54px);font-stretch:62%;max-width:14ch}
-.serv-fim p{font-size:17px;color:#d6d6d6}
-.serv-fim .serv-seta{width:34px;height:34px;right:20px;top:20px}
+.serv-fim h3{font-size:clamp(28px,2.7vw,40px);font-stretch:62%;max-width:14ch}
+.serv-fim p{font-size:15px;color:#d6d6d6}
+.serv-fim .serv-seta{width:28px;height:28px;right:18px;top:20px}
 @media (hover:hover){
   .serv:hover{color:#fff}.serv:hover::before{clip-path:polygon(0 0,calc(100% + 120px) 0,100% 100%,0 100%)}
   .serv:hover p{color:#d6d6d6}.serv:hover .serv-seta{transform:translate(4px,-4px)}
@@ -510,9 +513,10 @@ section#clientes{scroll-margin-top:-1px}
 }
 .servs.espera .serv>*{opacity:0;transform:translateY(14px)}
 .servs.cheio .serv>*{transition:opacity .45s calc(var(--i)*65ms),transform .6s calc(var(--i)*65ms) cubic-bezier(.16,1,.3,1)}
-@media (max-width:1100px){.servs{grid-template-columns:repeat(3,minmax(0,1fr))}.servs .serv-fim{grid-column:auto}.serv{min-height:150px;padding:18px 16px 20px}}
-@media (max-width:700px){.servs{grid-template-columns:repeat(2,minmax(0,1fr))}.servs .serv-fim{grid-column:span 2}.serv-fim h3{max-width:none}}
+@media (max-width:1100px){.servs{grid-template-columns:repeat(3,minmax(0,1fr))}.servs .serv-fim{grid-column:span var(--v3)}.serv-fim h3{max-width:none}.serv{min-height:150px;padding:18px 16px 20px}}
+@media (max-width:700px){.servs{grid-template-columns:repeat(2,minmax(0,1fr))}.servs .serv-fim{grid-column:span var(--v2)}.serv-fim h3{max-width:none}}
 @media (max-width:620px){.serv{min-height:92px;padding:14px 12px;justify-content:space-between}.serv h3{font-size:22px;padding-right:20px}.serv p{display:none}.serv-seta{right:9px;top:13px;width:19px;height:19px}.serv-fim .serv-seta{right:9px;top:13px;width:19px;height:19px}}
+@media (max-width:350px){.serv h3{font-size:19px}}
 .serv-hero{background:var(--tinta);color:#fff;min-height:100svh;display:flex;align-items:center;padding-block:120px 72px;overflow:hidden} /* tela cheia: a peça do canto entra encaixada */
 .serv-hero-in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px clamp(40px,6vw,96px);align-items:center}
 .serv-rot{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a6a6a6;margin-bottom:18px}
@@ -955,3 +959,16 @@ html:has(.pop[open]){overflow:hidden;scrollbar-gutter:stable;background:#0a0a0a}
 @media (max-width:760px) and (max-height:600px){.pop figure{height:120px}.pop figcaption{display:none}}
 @media (min-width:761px) and (max-height:580px){.pop figure{min-height:0}.pop-txt{padding:40px 36px 28px}.pop h2{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.pop[open],.pop::backdrop{animation:none}}
+
+/* Nathal.ia: fontes ligadas em cima, gargalo em destaque e o próximo passo */
+.nt-fontes{display:flex;flex-wrap:wrap;gap:6px}
+.nt-fontes li{position:relative;display:flex;align-items:center;gap:7px;padding:6px 11px;background:#efefef;font-size:12px;font-weight:700;color:#0a0a0a}
+.nt-fontes i{position:relative;width:8px;height:8px;border-radius:50%;background:#bdbdbd}
+.nt-fontes em{position:absolute;left:11px;width:8px;height:8px;border-radius:50%;background:#0a0a0a;box-shadow:0 0 0 3px rgb(10 10 10/.16);transform:none!important}
+.jan-nt .ia-resp{align-content:start;min-height:246px}
+.jan-nt .ia-item{padding:13px 14px;border-radius:0}
+.jan-nt .ia-item small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.jan-nt .ia-item b{font-size:16px;line-height:1.2}
+.nt-trava{background:#0a0a0a;color:#cfcfcf}.nt-trava b,.nt-trava small{color:#fff}
+.jan-nt .ia-item em{justify-self:start;margin-top:4px;font-style:normal;font-size:11.5px;color:#a8a8a8}
+.jan-nt .nt-acao em{padding:4px 10px;background:#0a0a0a;color:#fff;transform:none}

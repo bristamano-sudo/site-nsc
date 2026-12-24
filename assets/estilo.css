@@ -400,6 +400,7 @@ section#clientes{scroll-margin-top:-1px}
 .vidro svg{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;fill:none;stroke:#fff;stroke-width:2.5;overflow:visible}
 .vidro path{vector-effect:non-scaling-stroke}
 .lente::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgb(255 255 255/.6);box-shadow:0 0 44px rgb(255 255 255/.16),inset 0 0 30px rgb(255 255 255/.1);background:radial-gradient(circle,#fff 3px,transparent 3.6px)}
+.blog-grade>.lente::after{background:none} /* na lente do blog a logo é cheia e branca: a bolinha do cursor sumiria nela */
 /* contador: o número final segura o lugar (invisível) e o que está contando passa por cima, encostado na direita */
 .conta{position:relative;display:inline-block;font-variant-numeric:tabular-nums}
 .conta[data-n]{color:transparent}

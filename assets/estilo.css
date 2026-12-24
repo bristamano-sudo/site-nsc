@@ -495,7 +495,7 @@ section#clientes{scroll-margin-top:-1px}
 /* serviços da home: grade lida em Z (da esquerda pra direita, linha por linha). --i é a ordem de entrada */
 .servs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4vw,52px);border:solid var(--tinta);border-width:3px 0 0 1px}
 .servs li{display:grid;border:solid var(--tinta);border-width:0 1px 1px 0}
-/* o último bloco ocupa o que sobra da linha: a conta (v4, v3, v2) vem do gerar.py, pelo número de serviços */
+/* o último bloco ocupa o que sobra da linha: a conta (v4, v2) vem do gerar.py, pelo número de serviços */
 .servs .serv-fim{grid-column:span var(--v4)}
 .serv{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:10px;min-height:176px;padding:20px 20px 22px;overflow:hidden;scroll-margin-top:112px;transition:color .2s}
 .serv::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tinta);clip-path:polygon(0 0,0 0,-120px 100%,0 100%);transition:clip-path .45s cubic-bezier(.16,1,.3,1)}
@@ -513,8 +513,8 @@ section#clientes{scroll-margin-top:-1px}
 }
 .servs.espera .serv>*{opacity:0;transform:translateY(14px)}
 .servs.cheio .serv>*{transition:opacity .45s calc(var(--i)*65ms),transform .6s calc(var(--i)*65ms) cubic-bezier(.16,1,.3,1)}
-@media (max-width:1100px){.servs{grid-template-columns:repeat(3,minmax(0,1fr))}.servs .serv-fim{grid-column:span var(--v3)}.serv-fim h3{max-width:none}.serv{min-height:150px;padding:18px 16px 20px}}
-@media (max-width:700px){.servs{grid-template-columns:repeat(2,minmax(0,1fr))}.servs .serv-fim{grid-column:span var(--v2)}.serv-fim h3{max-width:none}}
+@media (max-width:1100px){.serv{min-height:150px;padding:18px 16px 20px}}
+@media (max-width:900px){.servs{grid-template-columns:repeat(2,minmax(0,1fr))}.servs .serv-fim{grid-column:span var(--v2)}.serv-fim h3{max-width:none}}
 @media (max-width:620px){.serv{min-height:92px;padding:14px 12px;justify-content:space-between}.serv h3{font-size:22px;padding-right:20px}.serv p{display:none}.serv-seta{right:9px;top:13px;width:19px;height:19px}.serv-fim .serv-seta{right:9px;top:13px;width:19px;height:19px}}
 @media (max-width:350px){.serv h3{font-size:19px}}
 .serv-hero{background:var(--tinta);color:#fff;min-height:100svh;display:flex;align-items:center;padding-block:120px 72px;overflow:hidden} /* tela cheia: a peça do canto entra encaixada */

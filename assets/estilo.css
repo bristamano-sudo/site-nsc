@@ -923,7 +923,7 @@ section#clientes{scroll-margin-top:-1px}
 @media(max-width:800px){.autor-in{grid-template-columns:minmax(0,1fr)}}
 
 /* pop-up do diagnóstico: foto de um lado, convite do outro (site.js, #pop) */
-.pop{width:min(1040px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;background:#fff;color:var(--tinta);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px rgb(0 0 0/.5)}
+.pop{--fraco:#5e5e5e;--linha:#dadada;width:min(1040px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;background:#fff;color:var(--tinta);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px rgb(0 0 0/.5)}
 .pop[open]{display:grid;grid-template-columns:1fr 1fr;animation:pop-in .5s cubic-bezier(.16,1,.3,1)}
 .pop:focus{outline:none}
 .pop::backdrop{background:rgb(10 10 10/.72);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:pop-fundo .3s}

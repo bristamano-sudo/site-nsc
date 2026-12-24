@@ -467,20 +467,22 @@
     });
   });
 
-  // pop-up do diagnóstico: abre uma vez por visita, depois de 10 s na página ou quando o mouse sai por cima da janela.
-  // Quem já clicou pro WhatsApp não vê. Endereço terminado em #diagnostico abre na hora.
+  // pop-up do diagnóstico: na home abre depois da dobra dos serviços, na página de serviço depois de 10 s,
+  // no blog e no artigo logo depois de entrar. Uma vez por visita em cada lugar (home e serviço contam juntos: data-onde).
+  // Quem já clicou pro nosso WhatsApp não vê mais. Endereço terminado em #diagnostico abre na hora.
   var pop = document.getElementById('pop');
   if (pop && pop.showModal) {
-    var jaViu = function () { try { return sessionStorage.getItem('pop'); } catch (x) { return pop.visto; } };
-    var marcaPop = function () { pop.visto = 1; try { sessionStorage.setItem('pop', '1'); } catch (x) {} };
+    var popVistos = '', lePop = function () { try { popVistos = sessionStorage.getItem('pop') || popVistos; } catch (x) {} return popVistos.split(','); };
+    var jaViu = function () { var v = lePop(); return v.indexOf('zap') >= 0 || v.indexOf(pop.dataset.onde) >= 0; };
+    var marcaPop = function (o) { popVistos = lePop().concat(o).join(','); try { sessionStorage.setItem('pop', popVistos); } catch (x) {} };
     var abrePop = function (forca) {
       if (pop.open || (!forca && jaViu())) return;
       // espera se a aba está escondida, o menu está aberto ou a página está trocando
       if (document.hidden || document.body.classList.contains('menu-aberto') || html.classList.contains('cobre')) { setTimeout(abrePop, 1500, forca); return; }
-      marcaPop(); var im = pop.querySelector('img'), mostra = function () { if (!pop.open) { pop.showModal(); pop.focus(); } };
+      marcaPop(pop.dataset.onde); var im = pop.querySelector('img'), mostra = function () { if (!pop.open) { pop.showModal(); pop.focus(); } };
       im.loading = 'eager'; Promise.race([im.decode(), new Promise(function (ok) { setTimeout(ok, 1500); })]).then(mostra, mostra);
     };
-    document.addEventListener('click', function (e) { if (e.target.closest('a[href*="wa.me/"]')) { marcaPop(); if (pop.open) pop.close(); } });
+    document.addEventListener('click', function (e) { if (e.target.closest('a[href*="wa.me/5"]')) { marcaPop('zap'); if (pop.open) pop.close(); } });
     pop.querySelector('.pop-x').addEventListener('click', function () { pop.close(); });
     pop.addEventListener('mousedown', function (e) { // clique fora da caixa fecha
       var c = pop.getBoundingClientRect();
@@ -488,10 +490,14 @@
     });
     if (location.hash === '#diagnostico') abrePop(true);
     else if (!jaViu()) {
-      setTimeout(abrePop, 10000);
-      if (matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(function () {
-        html.addEventListener('mouseleave', function (e) { if (e.clientY <= 0) abrePop(); });
-      }, 3000);
+      var dobra = document.getElementById('servicos'), paraPop;
+      if (dobra) { // home: os serviços já passaram e a rolagem parou (não corta quem está indo pra outra parte pelo menu)
+        var olhaDobra = function () {
+          clearTimeout(paraPop);
+          if (dobra.getBoundingClientRect().bottom < innerHeight * .35) paraPop = setTimeout(function () { removeEventListener('scroll', olhaDobra); abrePop(); }, 350);
+        };
+        addEventListener('scroll', olhaDobra, { passive: true });
+      } else setTimeout(abrePop, pop.dataset.onde === 'home' ? 10000 : 2000);
     }
     addEventListener('hashchange', function () { if (location.hash === '#diagnostico') abrePop(true); });
   }

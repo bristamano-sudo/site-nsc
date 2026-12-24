@@ -216,7 +216,7 @@
     var guarda = function (i, im) { if (prontas[i]) largaIm(i); prontas[i] = im; pedeM(); };
     // abre um bloco: uma foto, ou os quadros de vídeo dele (um bloco por vez, o decodificador é um só). Devolve se começou a abrir.
     // nivel 0 = todos os quadros, 1 = pula os ímpares (nenhum outro depende deles), 2 = só o primeiro
-    var abre = function (b, nivel) {
+    var abreBloco = function (b, nivel) {
       if (abrindo[b] || !blobs[b] || (filmado && ocupado)) return false;
       var vai = (filme.vai || [0]).slice(0, filmado ? blobs[b].length : 1).filter(function (k) { return !nivel || !k || nivel === 1 && (k % 2 === 0 || k === B - 1); });
       if (vai.every(function (k) { return prontas[b * B + k]; })) return false;
@@ -254,10 +254,10 @@
       if (!filme || (filmado && ocupado)) return;
       var b = Math.floor(qualQuadro() / B), nb = Math.ceil(filme.n / B), d;
       var porS = Math.abs(veloz) * (filme.n - 1) / (filme.q1 - filme.q0) / B, nivel = copia ? 1 : 0; while (nivel < 2 && porS * tempo[nivel] > (copia ? 1300 : 800)) nivel++; // copiando, pular quadro cedo demais aparece mais do que o atraso // porS: blocos que passam por segundo
-      if (!filmado) for (d = 0; d <= 7; d++) { abre(b + d * rumo, 0); abre(b - d * rumo, 0); }
-      else if (nivel === 2) { for (d = 0; d < 5; d++) if (abre(b + d * rumo, 2)) return; }
-      else if (abre(b, nivel) || abre(b + rumo, nivel) || abre(b + 2 * rumo, nivel) || nivel < 2 && abre(b - rumo, nivel)) return;
-      if (!blobs[b]) for (d = 1; d < nb; d++) { if (blobs[b - d]) { abre(b - d, 2); break; } if (blobs[b + d]) { abre(b + d, 2); break; } }
+      if (!filmado) for (d = 0; d <= 7; d++) { abreBloco(b + d * rumo, 0); abreBloco(b - d * rumo, 0); }
+      else if (nivel === 2) { for (d = 0; d < 5; d++) if (abreBloco(b + d * rumo, 2)) return; }
+      else if (abreBloco(b, nivel) || abreBloco(b + rumo, nivel) || abreBloco(b + 2 * rumo, nivel) || nivel < 2 && abreBloco(b - rumo, nivel)) return;
+      if (!blobs[b]) for (d = 1; d < nb; d++) { if (blobs[b - d]) { abreBloco(b - d, 2); break; } if (blobs[b + d]) { abreBloco(b + d, 2); break; } }
     };
     // o navegador pode fechar o decodificador de uma aba parada: abre outro. Se não abrir em 3 tentativas, vai de fotos
     var tropeca = function () {
@@ -466,6 +466,35 @@
       setTimeout(function () { b.textContent = 'Copiar link'; }, 2500);
     });
   });
+
+  // pop-up do diagnóstico: abre uma vez por visita, depois de 10 s na página ou quando o mouse sai por cima da janela.
+  // Quem já clicou pro WhatsApp não vê. Endereço terminado em #diagnostico abre na hora.
+  var pop = document.getElementById('pop');
+  if (pop && pop.showModal) {
+    var jaViu = function () { try { return sessionStorage.getItem('pop'); } catch (x) { return pop.visto; } };
+    var marcaPop = function () { pop.visto = 1; try { sessionStorage.setItem('pop', '1'); } catch (x) {} };
+    var abrePop = function (forca) {
+      if (pop.open || (!forca && jaViu())) return;
+      // espera se a aba está escondida, o menu está aberto ou a página está trocando
+      if (document.hidden || document.body.classList.contains('menu-aberto') || html.classList.contains('cobre')) { setTimeout(abrePop, 1500, forca); return; }
+      marcaPop(); var im = pop.querySelector('img'), mostra = function () { if (!pop.open) { pop.showModal(); pop.focus(); } };
+      im.loading = 'eager'; Promise.race([im.decode(), new Promise(function (ok) { setTimeout(ok, 1500); })]).then(mostra, mostra);
+    };
+    document.addEventListener('click', function (e) { if (e.target.closest('a[href*="wa.me/"]')) { marcaPop(); if (pop.open) pop.close(); } });
+    pop.querySelector('.pop-x').addEventListener('click', function () { pop.close(); });
+    pop.addEventListener('mousedown', function (e) { // clique fora da caixa fecha
+      var c = pop.getBoundingClientRect();
+      if (e.target === pop && (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom)) pop.close();
+    });
+    if (location.hash === '#diagnostico') abrePop(true);
+    else if (!jaViu()) {
+      setTimeout(abrePop, 10000);
+      if (matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(function () {
+        html.addEventListener('mouseleave', function (e) { if (e.clientY <= 0) abrePop(); });
+      }, 3000);
+    }
+    addEventListener('hashchange', function () { if (location.hash === '#diagnostico') abrePop(true); });
+  }
 
   // páginas de serviço: o cartão de pesquisa limpa, digita, mostra "Pesquisando…" e o nosso anúncio em cima, e começa de novo
   [].forEach.call(document.querySelectorAll('.busca-anim'), function (ba) {

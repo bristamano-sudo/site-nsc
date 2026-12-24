@@ -168,7 +168,13 @@
   };
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     var capa = document.querySelector('.hero-marca'), coluna = document.querySelector('.blog-marca');
-    if (capa) lupa(capa, capa.closest('.hero'), function (l) { return Math.max(70, Math.min(190, l.height * .48)); });
+    if (capa) {
+      // na capa quem aparece dentro da lente é o Fórmula 1 visto de cima, bico pra direita, do mesmo tamanho da logo e no lugar dela
+      var carro = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), foto = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+      carro.setAttribute('viewBox', capa.getAttribute('viewBox')); carro.appendChild(foto);
+      [['x', 20], ['y', 20], ['width', 954], ['height', 335], ['href', 'assets/img/carro-deitado.webp']].forEach(function (a) { foto.setAttribute(a[0], a[1]); });
+      lupa(capa, capa.closest('.hero'), function (l) { return Math.max(70, Math.min(190, l.height * .48)); }, carro);
+    }
     if (coluna && coluna.getBoundingClientRect().width) lupa(coluna, coluna.closest('.blog-grade'), function (l) { return Math.max(46, l.width * .62); }, coluna.querySelector('.blog-nm')); // o carro fura e a NM aparece dentro
   }
 

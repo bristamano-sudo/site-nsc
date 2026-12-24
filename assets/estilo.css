@@ -389,7 +389,7 @@ section#clientes{scroll-margin-top:-1px}
 /* cortina: passagem do site pro blog. Cobre a tela no site (.cobre) e sai do outro lado já no blog (.chega) */
 /* seta da logo da capa: não aparece na logo, só dentro da lente de vidro, onde o mouse está */
 .hero-marca .ponta,.blog-nm .ponta{visibility:hidden}
-/* lente de vidro que segue o mouse na logo da capa: a logo cheia some dentro do círculo e aparece a de contorno (site.js) */
+/* lente de vidro que segue o mouse na logo da capa: a logo cheia some dentro do círculo e aparece o Fórmula 1 (site.js) */
 .lupa{cursor:none}
 .blog-grade{position:relative}
 .hero.lupa .hero-marca,.hero-marca.furada,.blog-marca.furada{-webkit-mask:radial-gradient(circle var(--r) at var(--mx) var(--my),transparent calc(100% - 1px),#000);mask:radial-gradient(circle var(--r) at var(--mx) var(--my),transparent calc(100% - 1px),#000)}

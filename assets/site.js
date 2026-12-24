@@ -131,14 +131,51 @@
     document.fonts && document.fonts.ready ? document.fonts.ready.then(comeca) : comeca();
   }
 
-  // lente de vidro que segue o mouse por cima da logo: a grande da capa e a em pé do blog (só com mouse, não aparece no toque)
-  var lupa = function (logo, palco, raioDe, outra) { // outra: o que aparece dentro da lente, quando não é a própria logo
+  // lente de vidro que segue o mouse por cima da logo: a grande da capa e a em pé do blog 
+  // sem mouse (celular) a da capa passeia sozinha pela logo, por um caminho sorteado, com uma pausa entre os passeios
+  var lupa = function (logo, palco, raioDe, outra, sozinha) { // outra: o que aparece dentro da lente, quando não é a própria logo
     var lente = document.createElement('div'), copia = (outra || logo).cloneNode(true), vidro = document.createElement('div');
     var ZOOM = 1.12, FOLGA = 24, mouse = null, dentro = false, quadro = 0, x = 0, y = 0, r = 0;
     lente.className = 'lente'; lente.setAttribute('aria-hidden', 'true'); vidro.className = 'vidro';
     copia.removeAttribute('class'); vidro.appendChild(copia);
     // na lente a logo é só contorno: a perna e a ponta da seta sem o risco da emenda entre as duas
     [].forEach.call(copia.querySelectorAll('[data-aberto]'), function (p) { p.setAttribute('d', p.getAttribute('data-aberto')); }); lente.appendChild(vidro); logo.after(lente);
+    var pinta = function (l, lx, ly, viva) {
+      logo.classList.toggle('furada', viva); lente.classList.toggle('viva', viva);
+      logo.style.setProperty('--r', r + 'px'); logo.style.setProperty('--mx', x - lx + 'px'); logo.style.setProperty('--my', y - ly + 'px');
+      lente.style.setProperty('--r', r + 'px'); lente.style.transform = 'translate(' + (x - r) + 'px,' + (y - r) + 'px)';
+      copia.style.width = l.width + 'px';
+      copia.style.transform = 'translate(' + (r - (x - lx) * ZOOM) + 'px,' + (r - (y - ly) * ZOOM) + 'px) scale(' + ZOOM + ')';
+    };
+    if (sozinha) {
+      lente.classList.add('sozinha');
+      // cada passeio começa num ponto sorteado e vai de sorteio em sorteio; a lente é puxada como por uma mola, então só faz curva.
+      // px e py são a posição dentro das letras, de 0 a 1; vx e vy, a velocidade
+      var ABRE = 700, ESPERA = 1600, FORCA = 2.5, inicio = 0, ultimo = 0, dura = 0, naVista = false, px, py, vx, vy, alvoX, alvoY;
+      var sorteiaAlvo = function (de) {
+        alvoX = Math.random() * .34 + (de < .5 ? .64 : .02); // sempre na outra metade: anda de verdade e mostra o carro inteiro
+        alvoY = .18 + Math.random() * .64;
+      };
+      var passeia = function (agora) {
+        if (!naVista) { quadro = 0; return; }
+        if (!inicio || agora - inicio > dura + ESPERA) {
+          inicio = ultimo = agora; dura = 6000 + Math.random() * 2500; vx = vy = 0;
+          px = .12 + Math.random() * .76; py = .3 + Math.random() * .4; sorteiaAlvo(px);
+        }
+        var foi = agora - inicio, dt = Math.min(.05, (agora - ultimo) / 1000); ultimo = agora;
+        if (Math.abs(alvoX - px) < .1) sorteiaAlvo(alvoX); // troca de rumo antes de chegar, pra nunca parar
+        vx += ((alvoX - px) * FORCA * FORCA - 2 * FORCA * vx) * dt; vy += ((alvoY - py) * FORCA * FORCA - 2 * FORCA * vy) * dt; px += vx * dt; py += vy * dt;
+        var p = palco.getBoundingClientRect(), l = logo.getBoundingClientRect(), lx = l.left - p.left, ly = l.top - p.top, vb = logo.viewBox.baseVal;
+        var esc = l.width / vb.width, alto = 335 * esc, aberta = Math.max(0, Math.min(1, Math.min(foi, dura - foi) / ABRE)); // abre no começo e fecha no fim
+        r = raioDe(alto) * aberta * aberta * (3 - 2 * aberta);
+        x = lx + l.width * px; y = ly + (20 - vb.y) * esc + alto * py; // a caixa do desenho tem sobra em cima: conta só as letras (y de 20 a 355)
+        pinta(l, lx, ly, r > 1); quadro = requestAnimationFrame(passeia);
+      };
+      new IntersectionObserver(function (e) { // só gasta bateria enquanto a logo está na tela
+        naVista = e[e.length - 1].isIntersecting; if (naVista && !quadro) { inicio = 0; quadro = requestAnimationFrame(passeia); }
+      }, { threshold: .2 }).observe(logo);
+      return;
+    }
     var segue = function () {
       var p = palco.getBoundingClientRect(), l = logo.getBoundingClientRect(), lx = l.left - p.left, ly = l.top - p.top;
       var raio = raioDe(l);
@@ -150,11 +187,7 @@
       r += ((dentro ? raio : 0) - r) * .2;
       var viva = dentro || r > 1;
       if (!viva) r = 0;
-      palco.classList.toggle('lupa', dentro); logo.classList.toggle('furada', viva); lente.classList.toggle('viva', viva);
-      logo.style.setProperty('--r', r + 'px'); logo.style.setProperty('--mx', x - lx + 'px'); logo.style.setProperty('--my', y - ly + 'px');
-      lente.style.setProperty('--r', r + 'px'); lente.style.transform = 'translate(' + (x - r) + 'px,' + (y - r) + 'px)';
-      copia.style.width = l.width + 'px';
-      copia.style.transform = 'translate(' + (r - (x - lx) * ZOOM) + 'px,' + (r - (y - ly) * ZOOM) + 'px) scale(' + ZOOM + ')';
+      palco.classList.toggle('lupa', dentro); pinta(l, lx, ly, viva);
       var parou = !viva || (dentro && Math.abs(raio - r) < .2 && Math.abs(tx - x) < .2 && Math.abs(ty - y) < .2);
       quadro = parou ? 0 : requestAnimationFrame(segue);
     };
@@ -166,16 +199,24 @@
     document.documentElement.addEventListener('pointerleave', function () { mouse = null; if (r) acorda(); });
     addEventListener('scroll', function () { if (mouse) acorda(); }, { passive: true });
   };
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var grande = document.querySelector('.hero-marca'), coluna = document.querySelector('.blog-marca');
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var temMouse = matchMedia('(hover:hover) and (pointer:fine)').matches, grande = document.querySelector('.hero-marca'), coluna = document.querySelector('.blog-marca');
     if (grande) {
       // na capa quem aparece dentro da lente é o Fórmula 1 visto de cima, bico pra direita, do mesmo tamanho da logo e no lugar dela
       var carro = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), foto = document.createElementNS('http://www.w3.org/2000/svg', 'image');
       carro.setAttribute('viewBox', grande.getAttribute('viewBox')); carro.appendChild(foto);
-      [['x', 20], ['y', 20], ['width', 954], ['height', 335], ['href', 'assets/img/carro-deitado.webp']].forEach(function (a) { foto.setAttribute(a[0], a[1]); });
-      lupa(grande, grande.closest('.hero'), function (l) { return Math.max(70, Math.min(190, l.height * .48)); }, carro);
+      [['x', 20], ['y', 20], ['width', 954], ['height', 335], ['href', 'assets/img/carro-deitado' + (temMouse ? '' : '-cel') + '.webp']].forEach(function (a) { foto.setAttribute(a[0], a[1]); });
+      if (temMouse) lupa(grande, grande.closest('.hero'), function (l) { return Math.max(70, Math.min(190, l.height * .48)); }, carro);
+      else if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) {
+        // celular: espera a página carregar, a logo se montar e a foto do carro chegar
+        var comecaLupa = function () {
+          var pronta = new Image(), vai = function () { lupa(grande, grande.closest('.hero'), function (alto) { return Math.max(34, Math.min(120, alto * .64)); }, carro, true); };
+          pronta.onload = function () { setTimeout(vai, 1200); }; pronta.src = 'assets/img/carro-deitado-cel.webp';
+        };
+        if (document.readyState === 'complete') comecaLupa(); else addEventListener('load', comecaLupa);
+      }
     }
-    if (coluna && coluna.getBoundingClientRect().width) lupa(coluna, coluna.closest('.blog-grade'), function (l) { return Math.max(46, l.width * .62); }, coluna.querySelector('.blog-nm')); // o carro fura e a NM aparece dentro
+    if (temMouse && coluna && coluna.getBoundingClientRect().width) lupa(coluna, coluna.closest('.blog-grade'), function (l) { return Math.max(46, l.width * .62); }, coluna.querySelector('.blog-nm')); // o carro fura e a NM aparece dentro
   }
 
   // a logo em pedaços: a peça solta no fim de cada parte se afasta conforme a página rola (--p de 0 a 1)

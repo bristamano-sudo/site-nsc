@@ -94,20 +94,20 @@ section#quem{scroll-margin-top:96px}
 
 /* riscos que correm no fundo da capa */
 .riscos{position:absolute;inset:0;overflow:hidden;-webkit-mask:linear-gradient(#000 42%,transparent 66%);mask:linear-gradient(#000 42%,transparent 66%)}
-.riscos i{position:absolute;left:0;top:var(--y);width:var(--w);height:1px;background:linear-gradient(90deg,rgb(255 255 255/.75),transparent);translate:var(--x)}
-.riscos i:nth-child(1){--y:13%;--x:6vw;--w:38vw;--t:15s}
-.riscos i:nth-child(2){--y:19%;--x:52vw;--w:30vw;--t:11s;height:2px}
-.riscos i:nth-child(3){--y:27%;--x:3vw;--w:22vw;--t:18s}
-.riscos i:nth-child(4){--y:38%;--x:30vw;--w:34vw;--t:13s}
-.riscos i:nth-child(5){--y:49%;--x:8vw;--w:18vw;--t:10s;height:2px}
-.riscos i:nth-child(6){--y:34%;--x:60vw;--w:36vw;--t:16s}
-.riscos i:nth-child(7){--y:44%;--x:22vw;--w:26vw;--t:12s}
-.riscos i:nth-child(8){--y:54%;--x:48vw;--w:20vw;--t:17s}
-.riscos i:nth-child(9){--y:5%;--x:70vw;--w:30vw;--t:14s}
+/* cada linha é uma fila que se repete a cada --p (risco de --w e um vão) e anda exatamente um --p pra esquerda: emenda sem salto e nunca esvazia. --f é onde ela começa */
+.riscos i{position:absolute;left:0;top:var(--y);width:calc(100vw + var(--p));height:1px;background:linear-gradient(90deg,rgb(255 255 255/.75),transparent var(--w)) 0 0/var(--p) 100% repeat-x;translate:calc(var(--p)*var(--f)*-1)}
+.riscos i:nth-child(1){--y:13%;--p:56vw;--w:34vw;--t:3.50s;--f:0.9}
+.riscos i:nth-child(2){--y:19%;--p:50vw;--w:28vw;--t:2.70s;--f:0.06;height:2px}
+.riscos i:nth-child(3){--y:27%;--p:47vw;--w:25vw;--t:3.24s;--f:0.73}
+.riscos i:nth-child(4){--y:38%;--p:54vw;--w:33vw;--t:3.18s;--f:0.29}
+.riscos i:nth-child(5){--y:49%;--p:45vw;--w:25vw;--t:2.37s;--f:0.98;height:2px}
+.riscos i:nth-child(6){--y:34%;--p:58vw;--w:35vw;--t:3.74s;--f:0.02}
+.riscos i:nth-child(7){--y:44%;--p:48vw;--w:27vw;--t:2.74s;--f:0.81}
+.riscos i:nth-child(8){--y:54%;--p:46vw;--w:25vw;--t:3.07s;--f:0.34}
+.riscos i:nth-child(9){--y:5%;--p:53vw;--w:31vw;--t:3.21s;--f:0.14}
 @media (prefers-reduced-motion:no-preference){
-  .riscos i{animation:corre var(--t) linear infinite;animation-delay:calc(var(--t)*-.11*var(--n,1))}
-  .riscos i:nth-child(3n){--n:6}.riscos i:nth-child(3n+1){--n:2}.riscos i:nth-child(3n+2){--n:4}
-  @keyframes corre{from{translate:-40vw}to{translate:105vw}}
+  .riscos i{animation:corre var(--t) linear infinite;animation-delay:calc(var(--t)*var(--f)*-1)}
+  @keyframes corre{from{translate:0}to{translate:calc(var(--p)*-1)}}
 }
 
 /* capa */

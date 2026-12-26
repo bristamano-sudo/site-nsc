@@ -122,13 +122,13 @@
       passo();
     };
     var agenda = function () { clearTimeout(relogio); if (naTela && !document.hidden) relogio = setTimeout(troca, PAUSA); };
-    var comeca = function () {
+    var comecaFrases = function () {
       arruma();
       addEventListener('resize', function () { if (!gira.classList.contains('falha')) arruma(); });
       document.addEventListener('visibilitychange', function () { if (!gira.classList.contains('falha')) agenda(); });
       new IntersectionObserver(function (v) { naTela = v[0].isIntersecting; if (!gira.classList.contains('falha')) agenda(); }).observe(gira);
     };
-    document.fonts && document.fonts.ready ? document.fonts.ready.then(comeca) : comeca();
+    document.fonts && document.fonts.ready ? document.fonts.ready.then(comecaFrases) : comecaFrases();
   }
 
   // lente de vidro que segue o mouse por cima da logo: a grande da capa e a em pé do blog 
@@ -466,20 +466,20 @@
     olho.observe(c);
   });
 
-  var q = document.getElementById('q');
-  if (q) {
+  var campoQ = document.getElementById('q');
+  if (campoQ) {
     var itens = [].slice.call(document.querySelectorAll('[data-busca]')), aviso = document.getElementById('achados');
     var limpo = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
     var filtra = function () {
-      var t = limpo(q.value.trim()), k = 0;
+      var t = limpo(campoQ.value.trim()), k = 0;
       itens.forEach(function (i) { var ok = !t || limpo(i.dataset.busca).indexOf(t) >= 0; i.hidden = !ok; if (ok) k++; });
       document.body.classList.toggle('buscando', !!t);
       aviso.hidden = !t;
-      aviso.textContent = k ? k + (k > 1 ? ' artigos com ' : ' artigo com ') + '“' + q.value.trim() + '”' : 'Nenhum artigo com “' + q.value.trim() + '”. Tente uma palavra mais curta.';
+      aviso.textContent = k ? k + (k > 1 ? ' artigos com ' : ' artigo com ') + '“' + campoQ.value.trim() + '”' : 'Nenhum artigo com “' + campoQ.value.trim() + '”. Tente uma palavra mais curta.';
     };
-    q.value = new URLSearchParams(location.search).get('q') || '';
-    q.form.addEventListener('submit', function (e) { e.preventDefault(); filtra(); });
-    q.addEventListener('input', filtra);
+    campoQ.value = new URLSearchParams(location.search).get('q') || '';
+    campoQ.form.addEventListener('submit', function (e) { e.preventDefault(); filtra(); });
+    campoQ.addEventListener('input', filtra);
     filtra();
   }
 
@@ -545,8 +545,10 @@
 
   // cookies: nada do Google ou da Meta carrega antes do Aceitar. A escolha vale 12 meses e volta a perguntar se entrar ferramenta nova.
   // Os códigos vêm do config.json (data-* da caixa). Fora do endereço oficial (prévia) a caixa funciona, mas nenhuma ferramenta é chamada.
-  var ck = document.getElementById('ck');
-  if (ck) {
+  // Fica numa função própria: os nomes daqui não podem apagar os do resto do arquivo (já aconteceu com `lista` e `poe`).
+  (function () {
+    var ck = document.getElementById('ck');
+    if (!ck) return;
     var ids = ck.dataset, lista = [ids.ga4, ids.googleAds, ids.meta].filter(Boolean).join(','), ligado = false, voltaPra = null;
     var oficial = /^(www\.)?nscmarketing\.com\.br$/.test(location.hostname);
     var escolha = function () {
@@ -603,7 +605,7 @@
       if (window.fbq) fbq('track', 'Contact', { lugar: onde });
     }, true);
     if (escolha() === 'sim') liga(); else if (!escolha()) mostraCk(true);
-  }
+  })();
 
   // páginas de serviço: o cartão de pesquisa limpa, digita, mostra "Pesquisando…" e o nosso anúncio em cima, e começa de novo
   [].forEach.call(document.querySelectorAll('.busca-anim'), function (ba) {

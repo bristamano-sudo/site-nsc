@@ -416,7 +416,25 @@ section#clientes{scroll-margin-top:-1px}
 .p-artigo .zap{background:var(--tinta);color:#fff;border-color:rgb(255 255 255/.35)}
 .menu-aberto .zap{display:none}
 @media (max-width:860px){.zap{width:56px;height:56px}.zap svg{width:30px}.rodape{padding-bottom:92px}}
-@media print{.zap{display:none}}
+/* aviso de cookies: no computador é uma faixa fina embaixo (não cobre a frase da abertura, que sobe um pouco), no celular uma caixa; os dois botões têm o mesmo peso de propósito (LGPD). O botão do WhatsApp sobe (--ck vem do site.js) */
+.ck{position:fixed;z-index:9;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);width:min(440px,calc(100vw - 24px));padding:20px 22px;background:#fff;color:var(--tinta);border:1px solid var(--tinta);box-shadow:0 14px 40px rgb(0 0 0/.3);font-size:15.5px;line-height:1.45}
+.ck a{white-space:nowrap;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ck button{min-height:46px;padding:10px 14px;border:1px solid var(--tinta);border-radius:99px;background:#fff;color:var(--tinta);font-weight:700;cursor:pointer;transition:background-color .15s,color .15s}
+.ck button:hover{background:var(--tinta);color:#fff}
+.menu-aberto .ck{display:none}
+@media (min-width:861px){
+  .ck{left:0;bottom:0;width:100%;display:flex;align-items:center;justify-content:center;gap:12px 32px;padding:10px var(--lado);border-width:1px 0 0;font-size:15px}
+  .ck p{max-width:112ch;text-wrap:pretty}
+  .ck div{flex:none;grid-template-columns:112px 112px;margin:0}
+  .ck button{min-height:42px;padding-block:8px}
+  .com-ck .zap{bottom:calc(var(--ck,0px) + 18px)}
+  .com-ck .hero{padding-bottom:calc(var(--ck,0px) + 24px)}
+}
+.ck-abre{padding:4px 0;border:0;background:none;color:#4f4f4f;cursor:pointer;text-align:left}
+.ck-abre:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.ck{padding:16px 16px 14px;font-size:14px}.ck div{margin-top:12px}.com-ck .zap{bottom:calc(var(--ck,0px) + 24px)}}
+@media print{.zap,.ck{display:none}}
 /* tremida dos botões de WhatsApp: a cada 10 s (a primeira 2 s depois de abrir); usa rotate e translate soltos pra não brigar com o transform do hover. Desliga com movimento reduzido */
 @keyframes treme{0%,7%,100%{rotate:0deg;translate:0}1%{rotate:-7deg;translate:-2px 0}2%{rotate:6deg;translate:2px 0}3%{rotate:-5deg;translate:-2px 0}4%{rotate:4deg;translate:1px 0}5%{rotate:-2deg;translate:-1px 0}6%{rotate:1deg;translate:0}}
 @media (prefers-reduced-motion:no-preference){.topo-cta,.zap{animation:treme 10s 2s infinite}.topo-cta:hover,.zap:hover{animation-play-state:paused}}

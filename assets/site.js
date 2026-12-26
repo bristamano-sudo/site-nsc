@@ -543,6 +543,68 @@
     addEventListener('hashchange', function () { if (location.hash === '#diagnostico') abrePop(true); });
   }
 
+  // cookies: nada do Google ou da Meta carrega antes do Aceitar. A escolha vale 12 meses e volta a perguntar se entrar ferramenta nova.
+  // Os códigos vêm do config.json (data-* da caixa). Fora do endereço oficial (prévia) a caixa funciona, mas nenhuma ferramenta é chamada.
+  var ck = document.getElementById('ck');
+  if (ck) {
+    var ids = ck.dataset, lista = [ids.ga4, ids.googleAds, ids.meta].filter(Boolean).join(','), ligado = false, voltaPra = null;
+    var oficial = /^(www\.)?nscmarketing\.com\.br$/.test(location.hostname);
+    var escolha = function () {
+      try { var c = JSON.parse(localStorage.getItem('cookies')); return c && c.lista === lista && Date.now() - c.quando < 31536e6 ? c.resposta : ''; } catch (x) { return ''; }
+    };
+    var poe = function (src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); };
+    var liga = function () {
+      if (ligado || !oficial) return;
+      ligado = true;
+      var g = ids.ga4 || ids.googleAds;
+      if (g) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        var ads = ids.googleAds ? 'granted' : 'denied';
+        gtag('consent', 'default', { analytics_storage: ids.ga4 ? 'granted' : 'denied', ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
+        gtag('js', new Date());
+        if (ids.ga4) gtag('config', ids.ga4);
+        if (ids.googleAds) gtag('config', ids.googleAds);
+        poe('https://www.googletagmanager.com/gtag/js?id=' + g);
+      }
+      if (ids.meta && !window.fbq) {
+        var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+        window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+        poe('https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', ids.meta); fbq('track', 'PageView');
+      }
+    };
+    var apaga = function () { // recusou depois de aceitar: tira os cookies das ferramentas, no endereço e no domínio inteiro
+      var dom = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (/^(_ga|_gid|_gcl|_fbp|_fbc)/.test(n)) ['', ';domain=' + dom, ';domain=.' + dom].forEach(function (d) { document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d; });
+      });
+    };
+    var medeCk = function () { document.body.style.setProperty('--ck', ck.offsetHeight + 'px'); };
+    var mostraCk = function (on) { ck.hidden = !on; document.body.classList.toggle('com-ck', on); if (on) medeCk(); };
+    addEventListener('resize', function () { if (!ck.hidden) medeCk(); });
+    ck.addEventListener('click', function (e) {
+      var r = e.target.dataset.ck;
+      if (!r) return;
+      try { localStorage.setItem('cookies', JSON.stringify({ resposta: r, quando: Date.now(), lista: lista })); } catch (x) {}
+      mostraCk(false);
+      if (voltaPra) { voltaPra.focus({ preventScroll: true }); voltaPra = null; }
+      if (r === 'sim') liga();
+      else { apaga(); if (ligado) location.reload(); }
+    });
+    document.querySelector('.ck-abre').addEventListener('click', function (e) { voltaPra = e.currentTarget; mostraCk(true); ck.querySelector('button').focus(); });
+    // clique pro nosso WhatsApp, com o lugar de onde saiu; sem aceite não registra nada
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href*="wa.me/5"]');
+      if (!a || !ligado) return;
+      var onde = a.closest('.pop') ? 'pop-up' : a.classList.contains('zap') ? 'botao flutuante' : a.closest('.topo') ? 'topo' : a.closest('.rodape') ? 'rodape' : 'pagina';
+      if (window.gtag) gtag('event', 'clique_whatsapp', { lugar: onde });
+      if (window.fbq) fbq('track', 'Contact', { lugar: onde });
+    }, true);
+    if (escolha() === 'sim') liga(); else if (!escolha()) mostraCk(true);
+  }
+
   // páginas de serviço: o cartão de pesquisa limpa, digita, mostra "Pesquisando…" e o nosso anúncio em cima, e começa de novo
   [].forEach.call(document.querySelectorAll('.busca-anim'), function (ba) {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) { ba.classList.add('pronto'); return; }

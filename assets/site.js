@@ -248,7 +248,7 @@
     var vivo = !!(window.createImageBitmap && window.ReadableStream && window.fetch) && !(navigator.connection && navigator.connection.saveData);
     var filme = null, blobs = [], prontas = {}, abrindo = {}, noAr = -1, formato = innerWidth > 860 ? 'pc' : 'cel';
     var filmado = false, B = 1, rumo = 1, dec = null, quem = '', criando = [], falhas = 0, veloz = 0, hora = 0; // B: quadros por bloco (1 nas fotos)
-    var ocupado = false, tempo = [60, 35, 12]; // tempo: ms que esta máquina leva pra abrir um bloco em cada nível (ver abre), medido enquanto roda
+    var ocupado = false, desde = 0, vez = 0, chegou = 0, tentou = 0, corta = null, comecou = 0, tempo = [60, 35, 12]; // tempo: ms que esta máquina leva pra abrir um bloco em cada nível (ver abre), medido enquanto roda
     // copia: guarda o quadro como foto. É preciso pela placa de vídeo, que só empresta uns poucos, e no Safari por garantia. Sem copiar gasta um terço da memória e não segura a tela.
     // Copiando, cada quadro pesa na tela: aí o normal é o nível 1 (metade dos quadros)
     var copia = true, safari = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\//.test(navigator.userAgent);
@@ -263,7 +263,7 @@
       if (vai.every(function (k) { return prontas[b * B + k]; })) return false;
       abrindo[b] = true;
       if (!filmado) { createImageBitmap(blobs[b]).then(function (im) { delete abrindo[b]; guarda(b, im); }, function () { delete abrindo[b]; }); return true; }
-      ocupado = true;
+      ocupado = true; desde = performance.now(); var minha = ++vez, caiu = function () { if (minha === vez) tropeca(); }; // vez: ignora resposta atrasada de um decodificador já trocado
       try {
         if (!dec || dec.state === 'closed') {
           dec = new VideoDecoder({
@@ -280,12 +280,13 @@
         var ini = performance.now();
         vai.forEach(function (k) { dec.decode(new EncodedVideoChunk({ type: k ? 'delta' : 'key', timestamp: b * B + k, data: blobs[b][filme.vai.indexOf(k)] })); });
         dec.flush().then(function () { return Promise.all(criando.splice(0)); }).then(function () {
+          if (minha !== vez) return;
           // um engasgo isolado conta no máximo o dobro, e os níveis de cima vão sendo perdoados pra voltarem a ser tentados
           tempo[nivel] += (Math.min(tempo[nivel] * 2, performance.now() - ini) - tempo[nivel]) * .2;
           for (var k = 0; k < nivel; k++) tempo[k] *= .98;
           falhas = 0; ocupado = false; delete abrindo[b]; if (!copia) escolhe(); pedeM(); // copiando, espera a próxima tela pra respirar
-        }, tropeca);
-      } catch (e) { tropeca(); }
+        }, caiu);
+      } catch (e) { caiu(); }
       return true;
     };
     var qualQuadro = function () { return Math.max(0, Math.min(filme.n - 1, Math.round((q - filme.q0) / (filme.q1 - filme.q0) * (filme.n - 1)))); };
@@ -302,6 +303,7 @@
     };
     // o navegador pode fechar o decodificador de uma aba parada: abre outro. Se não abrir em 3 tentativas, vai de fotos
     var tropeca = function () {
+      vez++;
       abrindo = {}; criando = []; ocupado = false; try { dec.close(); } catch (e) { } dec = null;
       if (++falhas < 3) return pedeM();
       if (!filmado) return;
@@ -317,45 +319,65 @@
       for (k in prontas) { d = (Math.floor(k / B) - b) * rumo; if (filmado ? d < -1 || d > (k % B ? 2 : 5) : Math.abs(d) > 10) if (+k !== perto && (k % B || blobs[b])) largaIm(k); }
       escolhe();
       if (perto < 0 || perto === noAr) return;
-      noAr = perto; lapis.drawImage(prontas[perto], 0, 0, tela.width, tela.height); motor.classList.add('pronto');
+      noAr = perto; lapis.drawImage(prontas[perto], 0, 0, tela.width, tela.height); motor.classList.add('pronto'); motor.classList.remove('espera');
     };
-    var desiste = function () { if (filme && Object.keys(blobs).length > 8) return; vivo = false; filme = null; motor.classList.remove('vivo', 'pronto'); };
+    // sem o filme, os textos continuam andando em cima da foto do carro (.espera): nunca fica a tela preta
+    var desiste = function () { if (filme && noAr >= 0) return; filme = null; motor.classList.remove('pronto'); motor.classList.add('espera'); };
+    // a internet ou o decodificador podem travar sem dar erro: confere a cada segundo, troca o que travou e, enquanto isso, mostra a foto
+    var vigia = function () {
+      if (document.hidden) { chegou = desde = performance.now(); return; }
+      var agora = performance.now();
+      if (noAr < 0 && agora - comecou > 1800) motor.classList.add('espera');
+      if (filmado && ocupado && agora - desde > 5000) tropeca();
+      if (corta && agora - chegou > 7000) corta.abort();
+    };
     var baixa = function () {
-      fetch(endereco.replace(/site\.js.*/, 'carro-' + formato + (filmado ? '.nsv' : '.bin')) + (endereco.split('?')[1] ? '?' + endereco.split('?')[1] : '')).then(function (r) {
+      var freio = corta = window.AbortController ? new AbortController() : null; chegou = performance.now();
+      fetch(endereco.replace(/site\.js.*/, 'carro-' + formato + (filmado ? '.nsv' : '.bin')) + (endereco.split('?')[1] ? '?' + endereco.split('?')[1] : ''), freio ? { signal: freio.signal } : {}).then(function (r) {
         if (!r.ok || !r.body) throw 0;
         // lê conforme chega: o arquivo começa pelos quadros espaçados, então dá pra rolar bem antes do fim
-        var le = r.body.getReader(), junto = new Uint8Array(0), n = 0;
+        var le = r.body.getReader(), junto = new Uint8Array(0), n = 0, cab = null; // cab: o cabeçalho deste pedido; numa segunda tentativa o filme já existe
         return (function mais() {
           return le.read().then(function (x) {
+            if (freio !== corta) return; // já tem outro pedido no lugar deste
+            chegou = performance.now();
             if (x.value) { var novo = new Uint8Array(junto.length + x.value.length); novo.set(junto); novo.set(x.value, junto.length); junto = novo; }
-            if (!filme && junto.length > 4) {
+            if (!cab && junto.length > 4) {
               var t = new DataView(junto.buffer, junto.byteOffset).getUint32(0, true);
-              if (junto.length >= 4 + t) { filme = JSON.parse(new TextDecoder().decode(junto.subarray(4, 4 + t))); junto = junto.slice(4 + t); B = filme.bloco || 1; tela.width = filme.w; tela.height = filme.h; motor.dataset.modo = filmado ? 'video' : 'fotos'; medeM(); }
+              if (junto.length >= 4 + t) { cab = JSON.parse(new TextDecoder().decode(junto.subarray(4, 4 + t))); junto = junto.slice(4 + t); if (!filme) { filme = cab; B = filme.bloco || 1; tela.width = filme.w; tela.height = filme.h; motor.dataset.modo = filmado ? 'video' : 'fotos'; medeM(); } }
             }
             var ini = 0, soma = function (a, b) { return a + b; };
-            while (filme && n < filme.ordem.length) {
-              var tam = [].concat(filme.tam[n]); if (junto.length - ini < tam.reduce(soma)) break;
+            while (cab && n < cab.ordem.length) {
+              var tam = [].concat(cab.tam[n]); if (junto.length - ini < tam.reduce(soma)) break;
               var partes = tam.map(function (z) { ini += z; return junto.slice(ini - z, ini); });
-              blobs[filme.ordem[n]] = filmado ? partes : new Blob(partes, { type: 'image/webp' }); n++;
+              blobs[cab.ordem[n]] = filmado ? partes : new Blob(partes, { type: 'image/webp' }); n++;
             }
             if (ini) { junto = junto.slice(ini); pedeM(); }
             if (!x.done) return mais();
+            corta = null; if (!cab || n < cab.ordem.length) throw 0; // veio pela metade
           });
         })();
-      }).catch(desiste);
+      }).catch(function () { // tenta de novo duas vezes, com um respiro; a última pelo arquivo de fotos se nada apareceu
+        if (freio !== corta && corta) return;
+        corta = null; if (++tentou > 2) return desiste();
+        if (tentou === 2 && noAr < 0 && filmado) { vez++; filmado = false; ocupado = false; abrindo = {}; filme = null; blobs = []; }
+        setTimeout(baixa, 1200 * tentou);
+      });
     };
     if (vivo) {
       motor.classList.add('vivo');
       // só baixa quando a pessoa começa a rolar (ou depois de 3 s parada), pra não disputar com a abertura da página
-      var comeca = function () { if (!comeca.foi) { comeca.foi = true; ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { removeEventListener(e, comeca); });
+      var comeca = function () { if (!comeca.foi) { comeca.foi = true; comecou = performance.now(); setInterval(vigia, 1000); ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { removeEventListener(e, comeca); });
         if (!window.VideoDecoder) return baixa();
         // pelo processador primeiro: pela placa de vídeo cada bloco segurava a tela por uns 50 ms
         var testa = function (jeito) {
-          return VideoDecoder.isConfigSupported({ codec: 'avc1.64002a', codedWidth: 1440, codedHeight: 860, hardwareAcceleration: jeito }).then(function (x) { if (x.supported) { filmado = true; quem = jeito; copia = safari || jeito !== 'prefer-software'; } }, function () { });
+          return Promise.race([new Promise(function (r) { setTimeout(r, 2500, {}); }), VideoDecoder.isConfigSupported({ codec: 'avc1.64002a', codedWidth: 1440, codedHeight: 860, hardwareAcceleration: jeito })]).then(function (x) { if (x.supported) { filmado = true; quem = jeito; copia = safari || jeito !== 'prefer-software'; } }, function () { });
         };
         testa('prefer-software').then(function () { return filmado || testa('no-preference'); }).then(baixa);
       } };
       ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { addEventListener(e, comeca, { passive: true }); });
+      // a placa de vídeo pode apagar a tela sozinha (PC pesado, aba parada): desenha de novo
+      tela.addEventListener('contextrestored', function () { noAr = -1; pedeM(); });
       if (scrollY > 40) comeca(); else addEventListener('load', function () { setTimeout(comeca, 3000); });
     }
     var medeM = function () {

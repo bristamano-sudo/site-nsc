@@ -871,6 +871,8 @@ section#clientes{scroll-margin-top:-1px}
 .motor.vivo .motor-foto{display:none}
 .motor.vivo .motor-palco{height:calc(100svh + 360vh)}
 .motor.vivo .motor-fixo{position:sticky;top:0;height:100svh;overflow:hidden;padding-top:clamp(108px,17svh,170px);background:#0a0a0a}
+.motor.vivo.espera .motor-foto{display:block;position:absolute;right:0;top:50%;width:70vw;max-width:none;margin:0;transform:translateY(-42%);animation:motor-foto .8s both;pointer-events:none;-webkit-mask:linear-gradient(#000 62%,transparent 98%);mask:linear-gradient(#000 62%,transparent 98%)}
+@keyframes motor-foto{from{opacity:0}}
 .motor.vivo .motor-tela{display:block;position:absolute;max-width:none;opacity:0;transition:opacity .8s;pointer-events:none}
 .motor.vivo.pronto .motor-tela{opacity:1}
 .motor-tela.solta{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
@@ -900,6 +902,7 @@ section#clientes{scroll-margin-top:-1px}
   .motor-pecas{grid-template-columns:minmax(0,1fr)}
   .motor.vivo .motor-palco{height:calc(100svh + 330vh)}
   .motor.vivo .motor-fixo{padding-top:84px}
+  .motor.vivo.espera .motor-foto{width:122%;right:-11%;top:auto;bottom:22svh;transform:none}
   .motor.vivo .motor-fixo::before{inset:0 0 auto;width:auto;-webkit-mask:none;mask:none;height:calc(var(--topo,46svh) + 56px);background:linear-gradient(#0a0a0a calc(100% - 72px),transparent);pointer-events:none}
   .motor.vivo .motor-pecas{max-width:none}
   .motor.vivo .motor-pecas{margin-top:18px}

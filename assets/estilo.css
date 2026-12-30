@@ -361,6 +361,15 @@ summary::-webkit-details-marker{display:none}
   .rodape-cols>:nth-child(3){order:-1}
   .rodape-desc{order:-2}
 }
+/* celular em pé: a logo da capa ocupa sempre a largura toda. Em tela baixa, como no navegador de dentro do Instagram,
+   quem encolhe são os vãos e os textos (de 760 px de altura pra cima fica tudo no tamanho normal) */
+@media (max-width:560px) and (orientation:portrait){
+  .hero{padding-top:clamp(74px,calc(9.1svh + 15px),84px);gap:clamp(18px,calc(16.4svh - 88px),36px);padding-bottom:clamp(22px,5svh,56px)}
+  .hero-marca{width:calc(100vw - 2*var(--lado));margin-top:clamp(4px,calc(5.5svh - 31px),10px)}
+  .hero-in{gap:clamp(16px,calc(14.6svh - 79px),32px)}
+  .hero h1{font-size:clamp(44px,min(17.5vw,calc(14svh - 33px)),104px)}
+  .hero-lado p{font-size:clamp(16.5px,calc(2.3svh + 1.6px),19px);line-height:1.42;margin-bottom:clamp(16px,calc(5.5svh - 20px),22px)}
+}
 /* clientes: duas colunas de logos correndo, como na V4 */
 .clientes{overflow:hidden}
 section#clientes{scroll-margin-top:-1px}
@@ -522,6 +531,7 @@ section#clientes{scroll-margin-top:-1px}
 .serv::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tinta);clip-path:polygon(0 0,0 0,-120px 100%,0 100%);transition:clip-path .45s cubic-bezier(.16,1,.3,1)}
 .serv h3{padding-right:30px;font-size:clamp(25px,2.05vw,30px);font-weight:900;font-stretch:72%;line-height:1;letter-spacing:-.01em}
 .serv p{font-size:15.5px;line-height:1.4;color:var(--fraco);text-wrap:pretty;transition:color .2s}
+.serv p.serv-tem{margin-top:auto;padding-top:8px;font-weight:700;color:var(--tinta)}
 .serv-seta{position:absolute;right:16px;top:19px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .serv-fim .serv{justify-content:space-between;background:var(--tinta);color:#fff}
 .serv-fim h3{font-size:clamp(28px,2.7vw,40px);font-stretch:62%;max-width:14ch}
@@ -529,7 +539,7 @@ section#clientes{scroll-margin-top:-1px}
 .serv-fim .serv-seta{width:28px;height:28px;right:18px;top:20px}
 @media (hover:hover){
   .serv:hover{color:#fff}.serv:hover::before{clip-path:polygon(0 0,calc(100% + 120px) 0,100% 100%,0 100%)}
-  .serv:hover p{color:#d6d6d6}.serv:hover .serv-seta{transform:translate(4px,-4px)}
+  .serv:hover p,.serv:hover p.serv-tem{color:#d6d6d6}.serv:hover .serv-seta{transform:translate(4px,-4px)}
   .serv-fim .serv::before{background:#fff}.serv-fim .serv:hover{color:var(--tinta)}.serv-fim .serv:hover p{color:var(--fraco)}
 }
 .servs.espera .serv>*{opacity:0;transform:translateY(14px)}
@@ -557,6 +567,13 @@ section#clientes{scroll-margin-top:-1px}
 .serv-inclui h3{font-size:clamp(28px,3vw,40px);font-weight:900;font-stretch:62%;line-height:1}
 .serv-inclui ul{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
 .serv-inclui li{padding-top:12px;border-top:1px solid var(--linha);font-size:17px;line-height:1.4}
+/* páginas de motor: o que o cliente recebe, com o nome da entrega em destaque */
+.recebe ul{gap:22px 32px}
+.recebe li{border-top:2px solid var(--tinta)}
+.recebe b{display:block;font-size:19px;line-height:1.25}
+.recebe span{display:block;margin-top:4px;color:var(--fraco)}
+.tit+.recebe{margin-top:clamp(32px,4vw,56px)}
+.tit.segue{margin-top:clamp(64px,8vw,120px)}
 .p-serv .escuro .duvidas summary{color:#fff}
 .serv-outros h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fraco);margin-bottom:18px}
 .serv-outros ul{display:flex;flex-wrap:wrap;gap:10px}

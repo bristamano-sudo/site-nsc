@@ -36,7 +36,7 @@
   if (!nav || nav.type !== 'reload') abreServico();
 
   // passagem pro blog e pras páginas de serviço: a cortina cobre a tela, a página troca por baixo e ela sai do outro lado
-  var html = document.documentElement, doBlog = /\/blog\//, doServ = /\/servicos\/[^/]+\//, noBlog = doBlog.test(location.pathname);
+  var html = document.documentElement, doBlog = /\/blog\//, doServ = /\/(servicos|motores)\/[^/]+\//, noBlog = doBlog.test(location.pathname);
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     var praBlog = function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
